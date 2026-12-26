@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env*
+*.key
+*.pem
+*.sqlite*
+*.log
+*.dump
+*.box
+*.vmdk

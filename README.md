@@ -1,0 +1,44 @@
+# EnderFleet
+
+The Salt-powered infrastructure control plane.
+
+This private alpha snapshot provides a local authenticated, read-only
+inventory and ping interface for a selected Salt configuration. It also
+contains reusable planning and validation components for future provisioning
+and recovery integration. It does not deploy infrastructure from the UI.
+
+## Quick start
+
+Use Python 3.11 or later on a trusted machine. From this directory
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python app.py
+```
+
+Open http://127.0.0.1:8767 and create the local administrator password.
+The default Salt configuration directory is ~/.config/salt. Set
+`ENDERFLEET_SALT_CONFIG` to select another directory. Salt CLI tools must
+already be installed and configured to use live ping. The default app does
+not provision credentials, accept keys, or install Salt. For an offline
+example use `examples/salt` as the configuration directory. Its roster
+contains synthetic entries only. Do not run a ping against the example.
+
+Set `ENDERFLEET_AUTH_DIR` to keep the password hash and session key in a
+protected directory outside the checkout. The default is
+~/.config/ender-fleet-alpha. Bind remains loopback-only. See
+[security](docs/security.md), [architecture](docs/architecture.md),
+[recovery findings](docs/recovery.md), and [alpha scope](docs/scope.md).
+
+## Support
+
+If this helps you, consider buying the maintainer a cup of coffee.
+A verified donation link can be added after owner review.
+
+## License
+
+License selection and dependency attribution review are pending. No license
+grant is implied by this private preview.

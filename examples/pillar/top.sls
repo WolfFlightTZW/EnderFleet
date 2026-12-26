@@ -1,0 +1,3 @@
+base:
+  'demo-node':
+    - demo

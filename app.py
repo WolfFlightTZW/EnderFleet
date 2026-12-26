@@ -1,0 +1,61 @@
+"""Local-only alpha: discover Salt targets and explicitly request a read-only ping."""
+import os
+import secrets
+import subprocess
+from pathlib import Path
+from flask import Flask, abort, jsonify, render_template_string, request
+from auth import install
+from discovery import discover, ping
+
+TOKEN = secrets.token_urlsafe(32)
+
+def create_app(config=None, auth_dir=None, port=8767):
+    app = Flask(__name__)
+    app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict",
+                      MAX_CONTENT_LENGTH=16384)
+    config = Path(config or os.environ.get("ENDERFLEET_SALT_CONFIG", "~/.config/salt")).expanduser()
+    install(app, auth_dir or os.environ.get("ENDERFLEET_AUTH_DIR", "~/.config/ender-fleet-alpha"), port, TOKEN)
+
+    @app.get("/")
+    def index():
+        return render_template_string("""<!doctype html><title>EnderFleet Alpha</title>
+        <h1>EnderFleet · Salt environment</h1><p>Read-only discovery</p>
+        {% for t in inventory.targets %}<p>{{t.id}} · {{t.transport}}
+        <button data-id="{{t.id}}" data-transport="{{t.transport}}">Ping</button></p>{% endfor %}
+        {% for w in inventory.warnings %}<p>{{w}}</p>{% endfor %}
+        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a>
+        <button id="logout">Sign out</button>
+        <script>
+        const token = {{ token|tojson }};
+        async function post(path, body) {
+          return fetch(path, {method:'POST', headers:{'Content-Type':'application/json','X-Fleet-Token':token},body:JSON.stringify(body)});
+        }
+        document.querySelectorAll('[data-id]').forEach(b => b.onclick = async () => {
+          const r = await post('/api/ping', {target:b.dataset.id,transport:b.dataset.transport});
+          document.querySelector('#result').textContent = await r.text();
+        });
+        document.querySelector('#logout').onclick = async () => {
+          await post('/logout', {}); location.href='/auth';
+        };
+        </script>""", inventory=discover(config), token=TOKEN)
+
+    @app.get("/api/discovery")
+    def inventory():
+        return jsonify(discover(config))
+
+    @app.post("/api/ping")
+    def check():
+        if request.headers.get("Origin") != "http://" + request.host or not secrets.compare_digest(
+                request.headers.get("X-Fleet-Token", ""), TOKEN):
+            abort(403)
+        data = request.get_json(silent=True)
+        if not isinstance(data, dict) or set(data) != {"target", "transport"} or not all(isinstance(v,str) for v in data.values()):
+            abort(400)
+        try:
+            return jsonify(ping(config, data["target"], data["transport"]))
+        except (ValueError, OSError, subprocess.TimeoutExpired):
+            return jsonify(error="Target unavailable or not enrolled"), 400
+    return app
+
+if __name__ == "__main__":
+    create_app().run(host="127.0.0.1", port=8767, threaded=True)

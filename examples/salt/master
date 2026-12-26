@@ -1,0 +1,3 @@
+publish_port: 4505
+pki_dir: ./example-pki
+roster_file: ./examples/salt/roster
