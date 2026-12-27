@@ -40,8 +40,7 @@ An optional donation link will be added after verification.
 
 ## License
 
-License selection and dependency attribution review are pending. No license
-grant is implied by this private preview.
+Licensed under Apache License 2.0. See LICENSE, NOTICE and [dependency notices](docs/licenses.md).
 
 See [roadmap](docs/roadmap.md), [coverage testing](docs/coverage-testing.md),
 [private sync](docs/development-sync.md) and [changelog](CHANGELOG.md).

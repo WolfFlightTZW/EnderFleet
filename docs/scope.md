@@ -18,7 +18,7 @@ health or recovery readiness.
 
 ## Release gates
 
-Review dependencies and licenses, select a project license, test an isolated
+Review dependency notices, test an isolated
 Salt installation and complete an independent security review before broader
 distribution. Do not expose the development server to a network.
 
