@@ -47,6 +47,13 @@ protected directory outside the checkout. The default is
 [security](docs/security.md), [architecture](docs/architecture.md),
 [recovery findings](docs/recovery.md), and [alpha scope](docs/scope.md).
 
+## Walkthrough
+
+[Watch the EnderFleet alpha walkthrough](https://youtu.be/FjkAcJFRxOc)
+
+The video uses an advanced development lab. Some provider, Windows and
+recovery workflows shown are outside the portable alpha candidate.
+
 ## Release status
 
 The v0.1.0-alpha candidate is intended for isolated evaluation on a trusted

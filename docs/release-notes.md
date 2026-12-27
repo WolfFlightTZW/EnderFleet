@@ -1,7 +1,13 @@
 # v0.1.0-alpha pre-release notes
 
 EnderFleet is a Northern Wolf Digital project. This is an early evaluation
-candidate. It is not production-ready. No public release or tag has been made.
+candidate. It is not production-ready.
+
+## Walkthrough
+
+[EnderFleet | The Salt-Powered Infrastructure Control Plane | Alpha Walkthrough](https://youtu.be/FjkAcJFRxOc)
+shows the advanced development lab. Its provider and recovery integrations
+extend beyond the portable candidate described below.
 
 ## Included
 
