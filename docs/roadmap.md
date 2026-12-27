@@ -28,3 +28,5 @@ and controller migration remain unverified.
 Invite reproducible controller OS, transport, provider and recovery tests.
 Python is the current backend. Alternative clients and future language
 implementations are optional community directions.
+
+[Unattended workflow proposal](unattended-workflows.md) describes scoped prior approval and audit requirements.
