@@ -35,8 +35,7 @@ protected directory outside the checkout. The default is
 
 ## Support
 
-If this helps you, consider buying the maintainer a cup of coffee.
-An optional donation link will be added after verification.
+[Buy me a cup of coffee](https://bit.ly/4aj3irA) if you would like to contribute.
 
 ## License
 
