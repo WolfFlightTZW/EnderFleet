@@ -20,6 +20,17 @@
 ### Verified
 - Local authentication, discovery and bounded grain parsing tests.
 
+### Clean-room findings
+
+- Fresh Ubuntu WSL lacked python3-venv and Salt packages in the default APT
+  sources. Documented the venv prerequisite and official Salt DEB repository.
+- Isolated acceptance required free loopback ports, an SFTP subsystem and a
+  pinned SSH host key. WSL transient units did not persist between invocations.
+- Ubuntu 24.04 / Salt 3008.7 passed 20 tests, authenticated discovery, both
+  transport pings and grains, registered file-role preview/apply and a
+  zero-change repeat preview. Both transports addressed one disposable
+  distro, not separate physical machines.
+
 ### Known limitations
 - Live provider execution and full console parity are outside this portable alpha.
 - Cross-provider and controller migration and independent-volume attachment
