@@ -48,10 +48,12 @@ def install(app, directory, port=8767, token=None):
                     f.write(generate_password_hash(value, method="scrypt"))
                 session.clear()
                 session["user"] = True
+                session["role_session"] = secrets.token_urlsafe(32)
                 return redirect("/")
             elif check_password_hash(password.read_text(), value):
                 session.clear()
                 session["user"] = True
+                session["role_session"] = secrets.token_urlsafe(32)
                 return redirect("/")
             else:
                 error = "Sign-in failed."

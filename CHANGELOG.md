@@ -3,6 +3,7 @@
 ## Unreleased · private alpha
 
 ### Added
+- Registered native-minion role previews and explicit single-use apply approvals.
 - Read-only controller readiness and grain selection for discovered Salt targets.
 - Grain filtering offers observed values and matching counts, with a fleet return link.
 - Coverage feedback templates, post-alpha roadmap and private sync guide.
