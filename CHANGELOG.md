@@ -3,6 +3,8 @@
 ## Unreleased · private alpha
 
 ### Added
+- Portable read-only Salt console and synthetic provider inspection.
+- Apache 2.0 licensing and getting-started/compatibility guides.
 - Registered native-minion role previews and explicit single-use apply approvals.
 - Read-only controller readiness and grain selection for discovered Salt targets.
 - Grain filtering offers observed values and matching counts, with a fleet return link.

@@ -21,3 +21,5 @@ health or recovery readiness.
 Review dependencies and licenses, select a project license, test an isolated
 Salt installation and complete an independent security review before broader
 distribution. Do not expose the development server to a network.
+
+The portable console provides bounded read-only Salt queries. Reviewed native-minion roles support explicit preview/apply. Provider planning uses a synthetic inspection fixture; live provider execution and Windows command transport remain outside portable acceptance.

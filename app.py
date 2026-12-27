@@ -26,6 +26,10 @@ def create_app(config=None, auth_dir=None, port=8765):
     install_readiness(app, config)
     from provisioning.minion_roles import install as install_roles
     install_roles(app, config, authorize)
+    from console import install as install_console
+    install_console(app, config, authorize, TOKEN)
+    from provider_view import install as install_provider
+    install_provider(app, authorize)
 
     @app.get("/")
     def index():
@@ -34,7 +38,7 @@ def create_app(config=None, auth_dir=None, port=8765):
         {% for t in inventory.targets %}<p>{{t.id}} · {{t.transport}}
         <button data-id="{{t.id}}" data-transport="{{t.transport}}">Ping</button></p>{% endfor %}
         {% for w in inventory.warnings %}<p>{{w}}</p>{% endfor %}
-        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a>
+        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a> · <a href="/console">Salt console</a> · <a href="/provider-lab">Provider planning</a>
         <button id="logout">Sign out</button>
         <script>
         const token = {{ token|tojson }};

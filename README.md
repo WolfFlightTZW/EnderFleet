@@ -2,10 +2,10 @@
 
 The Salt-powered infrastructure control plane.
 
-This private alpha snapshot provides a local authenticated, read-only
+This private alpha snapshot provides a local authenticated
 inventory and ping interface for a selected Salt configuration. It also
 contains reusable planning and validation components for future provisioning
-and recovery integration. It does not deploy infrastructure from the UI.
+and recovery integration. It does not deploy infrastructure from the UI. Reviewed minion roles can apply explicitly registered states.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ protected directory outside the checkout. The default is
 ## Support
 
 If this helps you, consider buying the maintainer a cup of coffee.
-A verified donation link can be added after owner review.
+An optional donation link will be added after verification.
 
 ## License
 
@@ -49,3 +49,6 @@ Readiness and grain views are read-only. Standalone Salt-SSH does not require
 a running master daemon. Full provider workflows remain outside this alpha.
 
 See [Reviewed minion roles](docs/reviewed-roles.md) for first-time registration and approval semantics.
+
+
+[New to Salt? Start here / Connect your existing environment](docs/getting-started.md) · [Compatibility](docs/compatibility.md)
