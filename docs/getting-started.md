@@ -1,5 +1,15 @@
 # Getting started
 
+## Verified mini-lab
+
+A fresh Windows 11 laptop running Ubuntu 24.04 on WSL2 used an independent
+Salt 3008.7 controller and the GitHub candidate checkout. Native-minion and
+Salt-SSH endpoints were configured separately inside the same isolated distro.
+Both passed real EF ping and grains. Authenticated synthetic state preview,
+apply and a zero-change repeat preview passed, along with all 20 tests.
+No production controller was required. Separate physical hosts, provider
+execution and full command parity remain outside this test.
+
 ## New to Salt
 
 A master sends commands to accepted minions. Salt-SSH instead connects using

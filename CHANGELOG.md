@@ -22,6 +22,11 @@
 
 ### Clean-room findings
 
+- Acceptance ran on a fresh Windows 11 laptop with Ubuntu 24.04 WSL2,
+  an independent Salt 3008.7 controller and the GitHub candidate checkout.
+  No production controller was needed. Provider execution and full command
+  parity were outside this single-distro test.
+
 - Fresh Ubuntu WSL lacked python3-venv and Salt packages in the default APT
   sources. Documented the venv prerequisite and official Salt DEB repository.
 - Isolated acceptance required free loopback ports, an SFTP subsystem and a

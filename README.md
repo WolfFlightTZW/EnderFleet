@@ -7,7 +7,21 @@ inventory and ping interface for a selected Salt configuration. It also
 contains reusable planning and validation components for future provisioning
 and recovery integration. It does not deploy infrastructure from the UI. Reviewed minion roles can apply explicitly registered states.
 
+## Verified clean-room mini-lab
+
+A fresh Windows 11 laptop with Ubuntu 24.04 on WSL2 ran an independent
+Salt 3008.7 controller from the GitHub candidate checkout. Separately
+configured native-minion and Salt-SSH endpoints in one isolated distro
+passed actual EnderFleet ping and grain queries. An authenticated reviewed
+synthetic state preview and apply succeeded, followed by a zero-change
+repeat preview. All 20 tests passed. The lab did not depend on a production
+controller. This is a single-distro transport test, not proof across separate
+physical hosts or of provider execution and full command parity.
+
 ## Quick start
+
+Read the [beginner prerequisites](docs/getting-started.md#fresh-ubuntu-and-wsl-setup)
+before running these commands, particularly on Ubuntu or WSL.
 
 Use Python 3.11 or later on a trusted machine. From this directory
 
