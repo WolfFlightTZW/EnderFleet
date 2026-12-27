@@ -41,3 +41,4 @@ The package display is capped at 200 entries. Listening ports are omitted unless
 Only Salt transports are supported. Port metadata and package names may
 still be sensitive. Do not share results without review. No automatic
 remediation or new trust enrollment is performed.
+See [independent acceptance](discovery-acceptance.md) for measured evidence and limitations.
