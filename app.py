@@ -6,15 +6,24 @@ from pathlib import Path
 from flask import Flask, abort, jsonify, render_template_string, request
 from auth import install
 from discovery import discover, ping
+from grains import install as install_grains
+from readiness import install as install_readiness
 
 TOKEN = secrets.token_urlsafe(32)
 
-def create_app(config=None, auth_dir=None, port=8767):
+def create_app(config=None, auth_dir=None, port=8765):
     app = Flask(__name__)
     app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict",
                       MAX_CONTENT_LENGTH=16384)
     config = Path(config or os.environ.get("ENDERFLEET_SALT_CONFIG", "~/.config/salt")).expanduser()
     install(app, auth_dir or os.environ.get("ENDERFLEET_AUTH_DIR", "~/.config/ender-fleet-alpha"), port, TOKEN)
+
+    def authorize():
+        if (request.headers.get("Origin") != "http://" + request.host or not request.is_json
+                or not secrets.compare_digest(request.headers.get("X-Fleet-Token", ""), TOKEN)):
+            abort(403)
+    install_grains(app, config, authorize, TOKEN)
+    install_readiness(app, config)
 
     @app.get("/")
     def index():
@@ -23,7 +32,7 @@ def create_app(config=None, auth_dir=None, port=8767):
         {% for t in inventory.targets %}<p>{{t.id}} · {{t.transport}}
         <button data-id="{{t.id}}" data-transport="{{t.transport}}">Ping</button></p>{% endfor %}
         {% for w in inventory.warnings %}<p>{{w}}</p>{% endfor %}
-        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a>
+        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/readiness">Readiness</a>
         <button id="logout">Sign out</button>
         <script>
         const token = {{ token|tojson }};
@@ -58,4 +67,4 @@ def create_app(config=None, auth_dir=None, port=8767):
     return app
 
 if __name__ == "__main__":
-    create_app().run(host="127.0.0.1", port=8767, threaded=True)
+    create_app().run(host="127.0.0.1", port=8765, threaded=True)

@@ -1,0 +1,43 @@
+name: Coverage or behavior report
+description: Report a reproducible gap or share feedback without a pull request.
+title: "[Coverage] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic names and sanitized output. Never include credentials, private keys, tokens, addresses, or private topology.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Controller OS or clean install
+        - Salt-SSH
+        - Native Salt minion
+        - Provider adapter
+        - Idempotence
+        - Recovery or DR
+        - Cross-provider or controller migration
+        - Security
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions and transport
+      description: Include OS, Python, Salt, provider and EnderFleet revision where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction and expected versus actual
+      description: Include sanitized steps, scope, and whether this is verified, limited or planned.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence
+      description: Include test=True, repeat, application verification and recovery evidence when applicable. State what was not tested.

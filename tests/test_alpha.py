@@ -20,7 +20,7 @@ class AlphaTests(unittest.TestCase):
             self.assertEqual(discover(root)["duplicates"], ["demo-node"])
             app=create_app(root, root/"auth")
             c=app.test_client()
-            base="http://127.0.0.1:8767"
+            base="http://127.0.0.1:8765"
             self.assertEqual(c.get("/api/discovery",base_url=base).status_code,401)
             page=c.get("/auth",base_url=base)
             import re

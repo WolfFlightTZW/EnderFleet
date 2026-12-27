@@ -19,7 +19,7 @@ python -m unittest discover -s tests
 python app.py
 ```
 
-Open http://127.0.0.1:8767 and create the local administrator password.
+Open http://127.0.0.1:8765 and create the local administrator password.
 The default Salt configuration directory is ~/.config/salt. Set
 `ENDERFLEET_SALT_CONFIG` to select another directory. Salt CLI tools must
 already be installed and configured to use live ping. The default app does
@@ -42,3 +42,8 @@ A verified donation link can be added after owner review.
 
 License selection and dependency attribution review are pending. No license
 grant is implied by this private preview.
+
+See [roadmap](docs/roadmap.md), [coverage testing](docs/coverage-testing.md),
+[private sync](docs/development-sync.md) and [changelog](CHANGELOG.md).
+Readiness and grain views are read-only. Standalone Salt-SSH does not require
+a running master daemon. Full provider workflows remain outside this alpha.
