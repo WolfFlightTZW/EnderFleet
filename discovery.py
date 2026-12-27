@@ -1,3 +1,4 @@
+from salt_transport import ssh_options
 """Read-only discovery. Never return key material or accept keys."""
 import json
 import re
@@ -48,7 +49,7 @@ def ping(config_dir, target, transport):
         raise ValueError("Unknown target")
     if transport == "salt-ssh":
         cmd = ["salt-ssh", "-c", str(config_dir), "--out=json",
-               "--ssh-option=BatchMode=yes", "--ssh-option=StrictHostKeyChecking=yes",
+               *ssh_options(),
                "-L", target, "test.ping"]
     else:
         cmd = ["salt", "-c", str(config_dir), "--out=json", "-t", "10", "-L", target, "test.ping"]

@@ -1,3 +1,8 @@
+# Review branch changes
+
+- Add an authenticated, read-only Discover existing inventory prototype and evidence-based role suggestions.
+- Allow an operator-selected known-hosts file for strict Salt-SSH queries.
+
 # Changelog
 
 ## Unreleased · v0.1.0-alpha candidate

@@ -1,3 +1,4 @@
+from salt_transport import ssh_options
 """Read-only, explicitly registered Salt queries."""
 import json
 import re
@@ -21,7 +22,7 @@ def invoke(config,targets,transport,function,args):
     if function=="grains.item" and args[0] not in FIELDS:
         raise ValueError("Grain is outside the safe field list")
     cmd=["salt-ssh" if transport=="salt-ssh" else "salt","-c",str(config),"--out=json"]
-    if transport=="salt-ssh":cmd+=["--ssh-option=BatchMode=yes","--ssh-option=StrictHostKeyChecking=yes"]
+    if transport=="salt-ssh":cmd+=ssh_options()
     cmd+=["-L",",".join(targets),function,*args]
     p=subprocess.run(cmd,capture_output=True,text=True,timeout=60,stdin=subprocess.DEVNULL)
     return dict(returncode=p.returncode,stdout=p.stdout[-50000:],stderr=p.stderr[-10000:])

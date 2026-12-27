@@ -1,3 +1,4 @@
+from salt_transport import ssh_options
 """Read-only, bounded grain selection for discovered Salt targets."""
 import json
 import os
@@ -33,11 +34,7 @@ def query(config, target, transport, runner=subprocess.run):
     cli = ["salt-ssh" if transport == "salt-ssh" else "salt",
            "-c", str(config), "--out=json"]
     if transport == "salt-ssh":
-        cli += ["--rand-thin-dir", "--ssh-option=PreferredAuthentications=publickey",
-                "--ssh-option=ControlPath=none", "--ssh-option=BatchMode=yes",
-                "--ssh-option=StrictHostKeyChecking=yes"]
-        if os.environ.get("ENDERFLEET_SALT_SSH_SUDO") == "1":
-            cli += ["--sudo"]
+        cli += ssh_options()
     else:
         cli += ["-t", "10"]
     p = runner(cli + ["-L", target, "grains.item", *FIELDS],

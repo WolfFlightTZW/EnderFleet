@@ -75,7 +75,7 @@ Licensed under Apache License 2.0. See LICENSE, NOTICE and [dependency notices](
 
 See [roadmap](docs/roadmap.md), [coverage testing](docs/coverage-testing.md),
 [private sync](docs/development-sync.md) and [changelog](CHANGELOG.md).
-Readiness and grain views are read-only. Standalone Salt-SSH does not require
+[Discover existing](docs/discover-existing.md) is a read-only inventory and role-suggestion prototype. Readiness and grain views are read-only. Standalone Salt-SSH does not require
 a running master daemon. Full provider workflows remain outside this alpha.
 
 See [Reviewed minion roles](docs/reviewed-roles.md) for first-time registration and approval semantics.
