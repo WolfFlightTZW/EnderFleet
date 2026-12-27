@@ -65,14 +65,14 @@ def install(app, config, authorize, token):
         except (OSError, subprocess.TimeoutExpired):
             return jsonify(error="Salt unavailable or timed out"), 503
 
-PAGE = """<!doctype html><title>EnderFleet · Grains</title>
+PAGE = r"""<!doctype html><title>EnderFleet · Grains</title>
 <body style="background:#101b2b;color:#e1ebfa;font:16px system-ui;padding:2rem">
-<a href="/discovery" style="color:#8dc9ff">Salt discovery</a><h1>Grain selector</h1>
+<a href="/fleet" style="color:#8dc9ff">Fleet overview</a> · <a href="/discovery" style="color:#8dc9ff">Salt discovery</a><h1>Grain selector</h1>
 <p>Query one discovered transport at a time. Results are live and limited to safe fields.</p>
 <select id="target">{% for t in targets %}<option value="{{ loop.index0 }}">{{ t.id }} · {{ t.transport }}</option>{% endfor %}</select>
 <button id="query">Read grains</button> <button id="all">Read all Salt targets</button><pre id="result"></pre>
 <label>Match <select id="field">{% for f in fields %}<option>{{ f }}</option>{% endfor %}</select></label>
-<input id="value" placeholder="Exact value"><button id="filter">Filter collected results</button><pre id="matches"></pre>
+<select id="value"><option value="">Read targets first</option></select><button id="filter">Filter collected results</button><pre id="matches"></pre><p>Read all targets, choose a grain and select an observed value. Unavailable targets are excluded from the collected matches.</p>
 <script>
 const targets={{ targets|tojson }}, token={{ token|tojson }}, collected=new Map();
 const el=id=>document.getElementById(id);
@@ -90,7 +90,9 @@ try{let r=await fetch('/api/grains',{method:'POST',headers:{'Content-Type':'appl
 if(!r.ok)throw Error('HTTP '+r.status);let d=await r.json();collected.set(key,{...d.grains,checked:new Date().toISOString()})}
 catch(e){collected.delete(key);failed.push(key+' '+e)}finally{el('result').textContent=(++done)+' / '+targets.length+' checked; unavailable: '+failed.join(', ')}}}
 try{await Promise.all(Array.from({length:Math.min(4,targets.length)},worker))}
-finally{el('all').disabled=false;el('query').disabled=false}};
+finally{el('all').disabled=false;el('query').disabled=false;values()}};
+function values(){let f=el('field').value,counts=new Map();for(const g of collected.values()){if(g[f]!=null){let v=String(g[f]);counts.set(v,(counts.get(v)||0)+1)}}el('value').replaceChildren(new Option('Choose observed value',''));for(const [v,n] of [...counts].sort())el('value').add(new Option(v+' · '+n+' targets',v));}
+el('field').onchange=values;
 el('filter').onclick=()=>{let f=el('field').value,v=el('value').value;
 let matches=[...collected].filter(([,g])=>String(g[f])===v);
 el('matches').textContent=matches.length+' collected matches\n'+JSON.stringify(matches,null,2)};
