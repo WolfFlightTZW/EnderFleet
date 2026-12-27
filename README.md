@@ -2,7 +2,7 @@
 
 The Salt-powered infrastructure control plane.
 
-This private alpha snapshot provides a local authenticated
+This early public-release candidate provides a local authenticated
 inventory and ping interface for a selected Salt configuration. It also
 contains reusable planning and validation components for future provisioning
 and recovery integration. It does not deploy infrastructure from the UI. Reviewed minion roles can apply explicitly registered states.
@@ -46,6 +46,17 @@ protected directory outside the checkout. The default is
 ~/.config/ender-fleet-alpha. Bind remains loopback-only. See
 [security](docs/security.md), [architecture](docs/architecture.md),
 [recovery findings](docs/recovery.md), and [alpha scope](docs/scope.md).
+
+## Release status
+
+The v0.1.0-alpha candidate is intended for isolated evaluation on a trusted
+local controller. It is not production-ready. The operational demonstration
+includes integrations beyond this portable candidate. See the
+[release notes](docs/release-notes.md), [security boundaries](docs/security.md)
+and [contribution guide](docs/contributing.md) before connecting real targets.
+
+Northern Wolf Digital originated EnderFleet to make Salt-managed infrastructure
+more visible, reproducible and recoverable.
 
 ## Support
 

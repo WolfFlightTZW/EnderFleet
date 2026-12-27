@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · private alpha
+## Unreleased · v0.1.0-alpha candidate
 
 ### Added
 - Portable read-only Salt console and synthetic provider inspection.
@@ -15,6 +15,11 @@
 - Setup guidance distinguishes Salt-SSH from a native master.
 
 ### Fixed
+
+- Bind the role page CSRF token to the running entry point.
+- Add anti-framing, no-store and content-type protection headers.
+- Restrict grain queries to the documented safe fields and reject option-like
+  query arguments. Add a configurable loopback test port.
 - Target validation rejects unknown grain-query targets.
 
 ### Verified

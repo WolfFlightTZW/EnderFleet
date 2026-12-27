@@ -20,7 +20,7 @@ class RoleTests(unittest.TestCase):
             return dict(returncode=0,stdout=json.dumps({t:{'file':{'result':None if test else True,'changes':{}}}}),stderr='')
         self.q=patch.object(m,'run',side_effect=run);self.q.start();self.addCleanup(self.q.stop)
         app=Flask(__name__);app.secret_key='synthetic-test-only'
-        m.install(app,self.root,lambda:None)
+        m.install(app,self.root,lambda:None,"synthetic-csrf")
         self.client=app.test_client()
         with self.client.session_transaction() as s:s['user']=True;s['role_session']='test-session'
     def post(self,**d):return self.client.post('/api/minion-role',json=d)

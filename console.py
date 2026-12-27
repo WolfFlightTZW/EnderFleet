@@ -1,8 +1,10 @@
 """Read-only, explicitly registered Salt queries."""
 import json
+import re
 import subprocess
 from flask import abort, jsonify, render_template_string, request
 from discovery import discover
+from grains import FIELDS
 
 FUNCTIONS={"test.ping":0,"status.uptime":0,"grains.item":1,"pkg.version":1}
 
@@ -14,8 +16,10 @@ def invoke(config,targets,transport,function,args):
         raise ValueError("Unknown or ambiguous target")
     if len(set(targets))!=len(targets) or function not in FUNCTIONS or not isinstance(args,list) or len(args)!=FUNCTIONS[function]:
         raise ValueError("Invalid query")
-    if any(not isinstance(a,str) or not a.replace("_","").replace("-","").isalnum() or len(a)>80 for a in args):
+    if any(not isinstance(a,str) or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_-]{0,79}", a) for a in args):
         raise ValueError("Invalid argument")
+    if function=="grains.item" and args[0] not in FIELDS:
+        raise ValueError("Grain is outside the safe field list")
     cmd=["salt-ssh" if transport=="salt-ssh" else "salt","-c",str(config),"--out=json"]
     if transport=="salt-ssh":cmd+=["--ssh-option=BatchMode=yes","--ssh-option=StrictHostKeyChecking=yes"]
     cmd+=["-L",",".join(targets),function,*args]

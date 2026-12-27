@@ -45,7 +45,7 @@ def valid(result,target,preview):
     except (ValueError,KeyError,AttributeError,TypeError):
         return False
 
-def install(app,config,authorize):
+def install(app,config,authorize,csrf_token):
     pending={}
     lock=threading.Lock()
 
@@ -54,7 +54,7 @@ def install(app,config,authorize):
         from flask import render_template_string
         return render_template_string(PAGE,targets=[
             dict(id=t["id"],roles=roles(config,t["id"])) for t in discover(config)["targets"]
-            if t["transport"]=="salt-minion"],token=__import__("app").TOKEN)
+            if t["transport"]=="salt-minion"],token=csrf_token)
 
     @app.post("/api/minion-role")
     def role_api():

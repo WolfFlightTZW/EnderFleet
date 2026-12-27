@@ -22,10 +22,19 @@ def create_app(config=None, auth_dir=None, port=8765):
         if (request.headers.get("Origin") != "http://" + request.host or not request.is_json
                 or not secrets.compare_digest(request.headers.get("X-Fleet-Token", ""), TOKEN)):
             abort(403)
+    @app.after_request
+    def security_headers(response):
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Content-Security-Policy"] = "frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Cache-Control"] = "no-store"
+        return response
+
     install_grains(app, config, authorize, TOKEN)
     install_readiness(app, config)
     from provisioning.minion_roles import install as install_roles
-    install_roles(app, config, authorize)
+    install_roles(app, config, authorize, TOKEN)
     from console import install as install_console
     install_console(app, config, authorize, TOKEN)
     from provider_view import install as install_provider
@@ -73,4 +82,7 @@ def create_app(config=None, auth_dir=None, port=8765):
     return app
 
 if __name__ == "__main__":
-    create_app().run(host="127.0.0.1", port=8765, threaded=True)
+    port = int(os.environ.get("ENDERFLEET_PORT", "8765"))
+    if not 1024 <= port <= 65535:
+        raise ValueError("Invalid local port")
+    create_app(port=port).run(host="127.0.0.1", port=port, threaded=True)
