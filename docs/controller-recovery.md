@@ -20,3 +20,11 @@ A production transition requires an independently approved plan, verified
 connectivity and a single authoritative controller. Preserve the old controller
 and a rollback route until the new authority is confirmed. Cross-provider and
 controller migration remain unverified.
+
+## Review interface
+
+Open Recovery planning from the fleet page. Submit only metadata references,
+checksums and verification assertions. The planner checks isolation,
+connectivity, client proof and single authority. It does not inspect the
+actual backup or establish that the assertions are true. Verify those
+independently before any separately approved recovery.

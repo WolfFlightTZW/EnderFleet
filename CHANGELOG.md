@@ -2,6 +2,8 @@
 
 ## Unreleased · v0.2 development
 
+- Add authenticated metadata-only controller and replica recovery planning with validation tests.
+
 - Add opt-in existing-resource libvirt and Docker lifecycle controls, with fixture tests.
 - Add read-only replica planning and document controller recovery and Phase 3 authority design.
 
