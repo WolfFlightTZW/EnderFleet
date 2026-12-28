@@ -43,6 +43,9 @@ class LocalVagrant:
         marker=p/".ef-identity.json"
         if not marker.is_file():
             if expected: raise ValueError("Missing identity marker")
+            intent=p/".ef-deploy-intent.json"
+            if not intent.is_file() or json.loads(intent.read_text())!={"blueprint":g.digest(),"name":g.name}:
+                raise ValueError("Missing or mismatched deployment intent")
             idpath=p/".vagrant/machines/default/virtualbox/id"
             vf=p/"Vagrantfile"
             if not idpath.is_file() or not vf.is_file() or vf.read_text()!=self.template(g):
@@ -112,7 +115,8 @@ class LocalVagrant:
             p=self.project(g)
             p.mkdir(mode=0o700)
             text=self.template(g)
-            (p/"Vagrantfile").write_text(text)
+            (p/".ef-deploy-intent.json").write_text(json.dumps({"blueprint":g.digest(),"name":g.name}),encoding="utf-8")
+            (p/"Vagrantfile").write_text(text,encoding="utf-8")
             self.call(["vagrant","up","--provider=virtualbox","--no-provision"],p)
             ident=(p/".vagrant/machines/default/virtualbox/id").read_text().strip()
             ident=str(uuid.UUID(ident))
@@ -134,6 +138,7 @@ class LocalVagrant:
             if after["state"]!="stopped": raise ValueError("Graceful halt not verified")
             return after
         if action=="start" and o["state"]=="stopped":
+            # Start the already verified UUID without invoking Vagrant provisioning.
             self.call(["VBoxManage","startvm",expected,"--type=headless"])
             import time
             for _ in range(60):
