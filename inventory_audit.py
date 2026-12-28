@@ -78,6 +78,7 @@ def summarize(target,transport,facts,checked):
             active=[s for s in services if re.search(pat,s,re.I)]
             roles.append({"suggestion":name,"confidence":"medium" if active else "low",
                           "evidence":{"packages":hits[:8],"running_services":active[:8]},
+                          "evidence_type":"package-and-named-service" if active else "installed-package-only",
                           "adoption":"Review only"})
     drafts=[{"role":r["suggestion"],"status":"Needs operator review",
              "proposed_checks":{"packages":r["evidence"]["packages"],
