@@ -1,11 +1,10 @@
-# Review branch changes
-
-- Add an authenticated, read-only Discover existing inventory prototype and evidence-based role suggestions.
-- Allow an operator-selected known-hosts file for strict Salt-SSH queries.
-
 # Changelog
 
-## Unreleased · v0.1.0-alpha candidate
+## Unreleased · v0.2 development
+
+- Local review work on scoped provider lifecycle and recovery evidence.
+
+## [v0.1.0-alpha](https://github.com/WolfFlightTZW/EnderFleet/releases/tag/v0.1.0-alpha) · 2026-12-27
 
 ### Added
 - Portable read-only Salt console and synthetic provider inspection.

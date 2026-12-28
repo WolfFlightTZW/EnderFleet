@@ -30,3 +30,5 @@ Python is the current backend. Alternative clients and future language
 implementations are optional community directions.
 
 [Unattended workflow proposal](unattended-workflows.md) describes scoped prior approval and audit requirements.
+
+See [v0.2 acceptance and backlog](v0.2-acceptance.md) for evidence boundaries.
