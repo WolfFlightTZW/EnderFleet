@@ -28,12 +28,7 @@ This proves direct QEMU and NoCloud, not libvirt or portable EF UI execution.
 
 TrixiePup64 Wayland 11.4, Linux 6.12.74, booted with one vCPU and 1536 MiB RAM. The frugal savefile was loaded on subsequent boots. The initial first-boot keyboard prompt was resolved by providing a keymap in the persistent overlay. A verified Debian OpenSSH package and its required runtime library were prepared for a key-only isolated test. The guest reported sshd startup success, but no IPv4 address was observed and the loopback-forwarded SSH connection timed out. DHCP and a scoped static-address attempt did not establish connectivity.
 
-SSH, Salt-SSH, native minion enrollment, state application and post-reboot management were not verified. No successful Salt compatibility claim is made. The exact owned QEMU process was stopped and its loopback listener closed. Test artifacts remain private for diagnosis. A future test should inspect the guest's network interface/driver and DHCP results via its console before retrying. Do not assume Debian compatibility implies Puppy package or service compatibility.
-
-## Vagrant VMware
-
-The upstream [issue 177](https://github.com/hashicorp/vagrant-vmware-desktop/issues/177) reports Workstation 26 detection failure. The [proposed fix](https://github.com/hashicorp/vagrant-vmware-desktop/pull/182) was open at review, with changes to registry-view selection, network-library lookup, SYSTEM identity and vmrest architecture. The released utility was not demonstrated with this Workstation version. Do not fabricate legacy registry aliases or downgrade the hypervisor. Review and test an official released fix in an isolated lab before declaring compatibility.
-
+SSH, Salt-SSH, native minion enrollment, state application and post-reboot management were not verified. No successful Salt compatibility claim is made. The exact owned QEMU process was stopped and its loopback listener closed. Test artifacts remain private for diagnosis. The follow-up below records the successful corrected test. Do not assume Debian compatibility implies Puppy package or service compatibility.
 
 ### Isolated Packer and Salt-SSH follow-up
 
@@ -41,4 +36,18 @@ The corrected TrixiePup64 11.4 Packer build completed in 2m22s with QEMU TCG, on
 
 The guest's asynchronous firewall startup, OpenSSH's absolute-path requirement, the distribution's TCP-wrapper deny rule, and non-root ownership in a host-created ext4 savefile were separate failure points. The recipe now waits for the active firewall chain, inserts a gateway-scoped SSH rule, preserves hosts.allow with an sshd-only gateway exception, and sets root ownership in the savefile. StrictModes and password denial remain enabled. The original packet capture alone did not establish the final cause of all failures.
 
-This is a local QEMU/TCG Packer and direct Salt-SSH proof. Native minion enrollment, portable EF provider execution, other Puppy variants and VMware/VBox acceptance remain unverified. The boot requires the matching kernel and initrd. Image host keys must be rotated and independently pinned before using separate clones. The test used an owned disposable snapshot and bounded runtime.
+This is a local QEMU/TCG Packer and direct Salt-SSH proof. Portable EF provider execution, other Puppy variants and VMware/VBox acceptance remain unverified. The boot requires the matching kernel and initrd. Image host keys must be rotated and independently pinned before using separate clones. The test used an owned disposable snapshot and bounded runtime.
+
+### Experimental native minion
+
+The official Salt 3008.6 Linux x86_64 onedir release was checked against its published SHA512. Puppy is absent from the [Salt support matrix](https://docs.saltproject.io/salt/install-guide/en/latest/topics/salt-supported-operating-systems.html), so this is experimental compatibility only. A separate loopback-only master and unique minion key were used. The pending public key was compared in DER form before acceptance. Native test.ping returned true, a synthetic file preview and apply succeeded, and the repeat returned true with empty changes. After a graceful shutdown and cold boot the rc.local hook started the minion and ping returned true again. The first post-accept ping needed a restart of the isolated master to reload its key cache. An early post-boot ping timed out before the minion connected.
+
+The runtime and configuration occupied about 237 MiB in the guest. The guest had about 478 MiB available during the test; this is a whole-guest measurement. The test used a 1536 MiB guest and an isolated writable overlay. Native startup uses Puppy's rc.local, not systemd. This does not establish vendor support or a general-purpose persistent service supervisor.
+
+## Vagrant VMware
+
+The upstream [issue 177](https://github.com/hashicorp/vagrant-vmware-desktop/issues/177) reports Workstation 26 detection failure. The [proposed fix](https://github.com/hashicorp/vagrant-vmware-desktop/pull/182) was open at review, with changes to registry-view selection, network-library lookup, SYSTEM identity and vmrest architecture. The released utility was not demonstrated with this Workstation version. Do not fabricate legacy registry aliases or downgrade the hypervisor. Review and test an official released fix in an isolated lab before declaring compatibility.
+
+## Portable QEMU route prerequisite check
+
+An isolated authenticated Flask test client reached the direct-provider page (200). Unauthenticated preview returned 401. The configured QEMU deploy preview returned 503 without creating a project. The underlying error was FileNotFoundError for virsh. This environment also lacks /dev/kvm. The current adapter requires a libvirt session and defines a KVM domain. Direct QEMU/TCG acceptance therefore does not establish EF deploy, reconcile, standby or restart acceptance. Run those operations on an explicitly configured libvirt/KVM lab with a verified cloud image. The route deliberately exposes no destroy operation.
