@@ -11,7 +11,7 @@ pillar values. Access is limited to the authenticated local operator.
 
 A package is evidence of installation, not necessarily an active workload.
 Suggestions show the evidence and a conservative confidence level. The draft review checklist lists observed package names and services to verify; it is not executable SLS. They are
-review prompts, never automatic adoption. A service may be installed but
+review prompts, never automatic adoption. A package-only suggestion is low confidence and does not establish a running workload. A named running service is separate evidence and still does not establish ownership. A service may be installed but
 stopped, run under a custom unit, or share an OS/network namespace with
 another endpoint. Confirm ownership, configuration, dependencies, data and
 secret references before proposing a state. Unknown or unreachable targets

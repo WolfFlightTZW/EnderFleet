@@ -22,3 +22,10 @@ verified by this test.
 See reviewed-roles.md for operator registration. Test each controller OS and
 Salt version before relying on it. The operational lab's successful file repair
 is separate evidence and does not establish portable live acceptance.
+
+## Planned acceptance
+
+VMware Workstation with Vagrant vmware_desktop requires separately verified
+vendor installers, VMware Utility and the Vagrant plugin. No live VMware
+acceptance has passed. Kaggle private job lifecycle and ARM64 Pi role testing
+remain separate proposed portable acceptance tests. See v0.2-acceptance.md.

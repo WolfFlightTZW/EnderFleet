@@ -12,6 +12,7 @@ class Guest:
     cpus: int = 1
     memory_mib: int = 2048
     ssh_port: int = 2249
+    box_version: str = "0"
 
     def __post_init__(self):
         if not re.fullmatch(r"[a-z][a-z0-9-]{1,47}", self.name):
@@ -20,6 +21,8 @@ class Guest:
             raise ValueError("Unsupported provider")
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_./-]{0,100}", self.box) or ".." in self.box:
             raise ValueError("Invalid locally registered box")
+        if not isinstance(self.box_version,str) or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,3}",self.box_version):
+            raise ValueError("Invalid pinned box version")
         if type(self.cpus) is not int or not 1 <= self.cpus <= 4:
             raise ValueError("CPU outside lab bounds")
         if type(self.ssh_port) is not int or not 1024 <= self.ssh_port <= 65535:

@@ -21,6 +21,7 @@ class VagrantTests(unittest.TestCase):
             g=Guest("demo-guest","virtualbox","example/box")
             p=Path(d)/g.name;p.mkdir()
             ident="11111111-1111-4111-8111-111111111111"
+            idpath=p/".vagrant/machines/default/virtualbox/id";idpath.parent.mkdir(parents=True);idpath.write_text(ident)
             (p/".ef-identity.json").write_text(json.dumps(dict(uuid=ident,blueprint=g.digest())))
             def run(a,**kw):
                 class R: returncode=0; stdout=""

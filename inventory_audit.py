@@ -79,6 +79,8 @@ def summarize(target,transport,facts,checked):
             roles.append({"suggestion":name,"confidence":"medium" if active else "low",
                           "evidence":{"packages":hits[:8],"running_services":active[:8]},
                           "evidence_type":"package-and-named-service" if active else "installed-package-only",
+                          "running_workload_verified":bool(active),
+                          "ownership_verified":False,
                           "adoption":"Review only"})
     drafts=[{"role":r["suggestion"],"status":"Needs operator review",
              "proposed_checks":{"packages":r["evidence"]["packages"],
@@ -110,7 +112,7 @@ PAGE=r"""<!doctype html><title>Discover existing</title>
 <body style="background:#101b2b;color:#e1ebfa;font:16px system-ui;padding:2rem">
 <a style="color:#8dc9ff" href="/">Fleet overview</a><h1>Discover existing</h1>
 <p>Read current facts from one enrolled Salt target. Suggestions are hypotheses.
-No changes or automatic adoption occur. Listening addresses and process arguments are omitted.</p>
+No changes or automatic adoption occur. Installed packages do not establish running workloads. Named running services are separate evidence; custom unit names may be missed. Listening addresses and process arguments are omitted.</p>
 <select id="target">{% for t in targets %}<option value="{{loop.index0}}">{{t.id}} · {{t.transport}}</option>{% endfor %}</select>
 <button id="read">Collect observations</button><pre id="out" style="white-space:pre-wrap"></pre>
 <script>

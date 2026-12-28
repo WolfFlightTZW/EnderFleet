@@ -48,7 +48,11 @@ def install(app,authorize,token):
             if not cfg or d["target"] not in cfg[1]: abort(403)
             root,guests=cfg
             g,expected=guests[d["target"]]
-            provider=LocalVagrant(root)
+            if os.environ.get("ENDERFLEET_VAGRANT_WINDOWS_WSL") == "1":
+                from providers.windows_wsl import run_windows
+                provider=LocalVagrant(root, run_windows)
+            else:
+                provider=LocalVagrant(root)
             action=d.get("action")
             if action=="preview":
                 if set(d)!={"target","action","operation"}: abort(400)
@@ -56,6 +60,7 @@ def install(app,authorize,token):
                 operation=d["operation"]
                 valid=((operation=="deploy" and observed["state"]=="absent") or
                        (operation=="start" and observed["state"]=="stopped") or
+                       (operation=="recover" and observed["state"]=="partial") or
                        (operation in ("standby","reconcile") and observed["state"]=="running"))
                 approval=None
                 if valid:
@@ -87,7 +92,7 @@ PAGE=r"""<!doctype html><title>Vagrant lifecycle</title>
 <p>Only operator-declared local projects are eligible. Preview and confirm the exact target.
 Halt requests ACPI shutdown and verifies stopped state. No destroy is available.</p>
 <select id="target">{% for n in names %}<option>{{n}}</option>{% endfor %}</select>
-<select id="op"><option>deploy</option><option>start</option><option>standby</option><option>reconcile</option></select>
+<select id="op"><option>deploy</option><option>recover</option><option>start</option><option>standby</option><option>reconcile</option></select>
 <button id="preview">Preview</button><input id="confirm" placeholder="Type exact target" hidden>
 <button id="execute" hidden>Approve operation</button><pre id="out"></pre>
 <script>

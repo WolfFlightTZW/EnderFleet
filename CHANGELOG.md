@@ -2,6 +2,12 @@
 
 ## Unreleased · v0.2 development
 
+- Add opt-in local Windows provider bridge and guarded partial-project review.
+- Record VirtualBox lifecycle limitations and VMware, Kaggle and ARM64 acceptance plans.
+
+- Distinguish installed package suggestions from observed running-service evidence.
+- Add VMware, Kaggle and ARM64 acceptance plans without claiming live support.
+
 - Add validated read-only DR verification records with scope, revision, age and client proof.
 - Local review work on scoped provider lifecycle and recovery evidence.
 - Add bounded guest blueprints and authenticated local Vagrant preview, deploy, reconcile, standby and start routes. Live Vagrant acceptance is pending.

@@ -19,6 +19,8 @@ class InventoryAuditTests(unittest.TestCase):
         self.assertEqual(r["listening_tcp_ports"],[8080])
         self.assertNotIn("secret",r["grains"])
         self.assertEqual([s["confidence"] for s in r["suggestions"]],["medium","low"])
+        self.assertFalse(r["suggestions"][1]["running_workload_verified"])
+        self.assertFalse(r["suggestions"][0]["ownership_verified"])
         self.assertEqual(r["policy"],"Observations only; no state applied")
     def test_unknown_and_failed(self):
         r=summarize("node","salt-minion",{"grains.item":{"error":"unavailable"}},"now")
