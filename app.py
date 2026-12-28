@@ -35,6 +35,8 @@ def create_app(config=None, auth_dir=None, port=8765):
     install_audit(app, config, authorize, TOKEN)
     from vagrant_view import install as install_vagrant
     install_vagrant(app, authorize, TOKEN)
+    from scoped_view import install as install_scoped
+    install_scoped(app, authorize, TOKEN)
     from dr_view import install as install_dr
     install_dr(app)
     install_grains(app, config, authorize, TOKEN)
@@ -53,7 +55,7 @@ def create_app(config=None, auth_dir=None, port=8765):
         {% for t in inventory.targets %}<p>{{t.id}} · {{t.transport}}
         <button data-id="{{t.id}}" data-transport="{{t.transport}}">Ping</button></p>{% endfor %}
         {% for w in inventory.warnings %}<p>{{w}}</p>{% endfor %}
-        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/discover-existing">Discover existing</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a> · <a href="/console">Salt console</a> · <a href="/provider-lab">Provider planning</a> · <a href="/vagrant">Vagrant lab</a> · <a href="/recovery-evidence">Recovery evidence</a>
+        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/discover-existing">Discover existing</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a> · <a href="/console">Salt console</a> · <a href="/provider-lab">Provider planning</a> · <a href="/vagrant">Vagrant lab</a> · <a href="/scoped-providers">Scoped providers</a> · <a href="/recovery-evidence">Recovery evidence</a>
         <button id="logout">Sign out</button>
         <script>
         const token = {{ token|tojson }};
