@@ -17,7 +17,9 @@ checks were performed separately through Salt.
 No cross-host Salt-SSH proof was completed. The extra SSH forward conflicted
 with the guest loopback port, and was not used. The guest was shut down via
 Salt and its QEMU process was verified absent. The dedicated lab tunnel and
-master were stopped and the lab distro terminated. Disks and logs remain.
+master were stopped and the lab distro terminated. After evidence review, the
+isolated lab disks, seed, temporary tunnel keys and distro were removed.
+The permanent Salt-managed package state remains.
 The initial NoCloud seed lacked Rock Ridge filenames; the next attempt hit
 a Salt package conffile prompt. A fresh overlay with a Salt drop-in and
 noninteractive install succeeded. No production configuration was changed.

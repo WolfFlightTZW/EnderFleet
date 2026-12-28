@@ -23,7 +23,8 @@ read-only discovery prototype. No production controller or inventory was used.
 - Package installation in the isolated distro ran from 15:10:35 to 15:11:23
   Pacific. Full setup included image import, clone, configuration and checks
   and took longer. The lab services were stopped and the distro terminated
-  after testing. Lab files remain available for review.
+  after testing. The isolated lab distributions and their files were later
+removed after sanitized evidence was committed.
 
 ## Setup finding
 
