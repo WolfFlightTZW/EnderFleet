@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Prepare a private, disposable Packer input. Requires Debian archive keyring,
-# gpgv, curl, xorriso, squashfs-tools, e2fsprogs, qemu-img, ssh-keygen, Python 3.
+# gpgv, curl, xorriso, squashfs-tools, e2fsprogs (including debugfs), qemu-img, ssh-keygen, Python 3.
 set -euo pipefail
 if [[ $# != 3 ]]; then echo "usage: $0 ISO EXPECTED_SHA256 NEW_PRIVATE_DIRECTORY" >&2; exit 2; fi
 iso=$(realpath "$1")
@@ -39,6 +39,9 @@ if needed: raise ValueError("Missing packages")
 PY
 u="$out/save/upper"
 mkdir -p "$u"/{etc/rc.d,etc/ssh,root/.ssh,usr/sbin,usr/lib/openssh,usr/lib/x86_64-linux-gnu,opt/ef}
+# Preserve the distribution's TCP-wrapper policy and add only the lab gateway.
+unsquashfs -cat "$out/media/puppy_trixiepup64_11.4.sfs" etc/hosts.allow > "$u/etc/hosts.allow"
+printf '\nsshd: 10.0.2.2\n' >> "$u/etc/hosts.allow"
 cp "$out/extract/usr/sbin/sshd" "$u/usr/sbin/"
 cp "$out/extract/usr/lib/openssh/"sshd-{auth,session} "$u/usr/lib/openssh/"
 cp -a "$out/extract/usr/lib/x86_64-linux-gnu/"libwtmpdb* "$u/usr/lib/x86_64-linux-gnu/"
@@ -65,30 +68,21 @@ cat > "$u/etc/rc.d/rc.local" <<'EOF'
 #!/bin/sh
 /opt/ef/start-ssh >/var/log/ef-bootstrap.log 2>&1 &
 EOF
-cat > "$u/opt/ef/start-ssh" <<'EOF'
-#!/bin/sh
-mkdir -p /run/sshd /var/log
-chmod 755 /run/sshd
-modprobe virtio_pci || true
-modprobe virtio_net || true
-for n in $(seq 1 60); do [ -e /sys/class/net/eth0 ] && break; sleep 1; done
-ip link set eth0 up || exit 1
-udhcpc -i eth0 -n -q -t 5 || true
-for n in $(seq 1 30); do ip -4 addr show eth0 | grep -q 'inet ' && break; sleep 1; done
-ip -4 addr show eth0 | grep -q 'inet ' || exit 1
-# Puppy starts its firewall asynchronously. Permit only the QEMU user gateway.
-for n in $(seq 1 120); do
-  iptables -S INPUT 2>/dev/null | grep -q -- '-j tcp_inbound' && break
-  sleep 1
-done
-iptables -I tcp_inbound 1 -i eth0 -s 10.0.2.2/32 -p tcp --dport 22 -j ACCEPT || exit 1
-/usr/sbin/sshd -t -f /etc/ssh/sshd_config.ef || exit 1
-/usr/sbin/sshd -f /etc/ssh/sshd_config.ef
-EOF
+script_dir=$(cd -- "$(dirname -- "$0")" && pwd)
+cp "$script_dir/puppy-start-ssh.sh" "$u/opt/ef/start-ssh"
+printf 'puppy\n' > "$u/opt/ef/firewall-mode"
 chmod 755 "$u/etc/rc.d/rc.local" "$u/opt/ef/start-ssh"
 # Puppy 1.46 e2fsck cannot read newer ext4 feature flags.
 truncate -s 512M "$out/save.4fs"
 mkfs.ext4 -q -F -O '^orphan_file,^metadata_csum_seed' -d "$out/save" "$out/save.4fs"
+# mkfs -d preserves the builder UID. StrictModes requires root ownership.
+{ printf 'set_inode_field / uid 0\nset_inode_field / gid 0\n';
+  find "$out/save" -mindepth 1 -printf '/%P\n' | while IFS= read -r p; do
+    printf 'set_inode_field %s uid 0\nset_inode_field %s gid 0\n' "$p" "$p"
+  done
+} > "$out/ownership.commands"
+debugfs -w -f "$out/ownership.commands" "$out/save.4fs" > "$out/ownership.log" 2>&1
+debugfs -R 'stat /upper/root/.ssh/authorized_keys' "$out/save.4fs" 2>/dev/null | grep -q 'User:     0   Group:     0' || exit 1
 cp "$out/save.4fs" "$out/root/trixiepup64save.4fs"
 truncate -s 6G "$out/base.raw"
 mkfs.ext4 -q -F -O '^orphan_file,^metadata_csum_seed' -d "$out/root" "$out/base.raw"

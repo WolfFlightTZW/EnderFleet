@@ -3,7 +3,7 @@
 ## Unreleased · v0.2 development
 
 - Add authenticated opt-in direct VMware and QEMU lifecycle review routes. VMware clone and identity behavior is fixture-tested; live portable execution remains unverified.
-- Add a Puppy-specific Packer template and private input preparation recipe. Template validation passed; the build did not establish forwarded SSH. Record the filesystem and firewall findings and remaining blocker.
+- Verify a corrected Puppy Packer build, strict SSH after cold boot, and Salt-SSH synthetic file convergence. Document firewall, TCP-wrapper and savefile ownership fixes and remaining compatibility limits.
 
 - Specify the proposed conversational Infrastructure Designer and isolated DNS acceptance scenario.
 - Record direct VMware, Packer ISO and NoCloud/QEMU application acceptance, including limitations of the Puppy persistent-boot test. These direct-tool results do not certify portable EF execution.

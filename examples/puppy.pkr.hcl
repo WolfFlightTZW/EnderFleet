@@ -38,7 +38,7 @@ source "qemu" "puppy" {
   ssh_disable_agent_forwarding = true
   host_port_min = var.host_port
   host_port_max = var.host_port
-  ssh_timeout = "2m"
+  ssh_timeout = "5m"
   qemuargs = [
     ["-L", var.firmware_dir], ["-bios", var.firmware],
     ["-netdev", "user,id=user.0,hostfwd=tcp:127.0.0.1:{{ .SSHHostPort }}-:22"],

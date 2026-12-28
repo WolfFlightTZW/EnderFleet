@@ -24,6 +24,8 @@ This proves direct QEMU and NoCloud, not libvirt or portable EF UI execution.
 
 ## Puppy Linux
 
+### Initial unsuccessful attempts
+
 TrixiePup64 Wayland 11.4, Linux 6.12.74, booted with one vCPU and 1536 MiB RAM. The frugal savefile was loaded on subsequent boots. The initial first-boot keyboard prompt was resolved by providing a keymap in the persistent overlay. A verified Debian OpenSSH package and its required runtime library were prepared for a key-only isolated test. The guest reported sshd startup success, but no IPv4 address was observed and the loopback-forwarded SSH connection timed out. DHCP and a scoped static-address attempt did not establish connectivity.
 
 SSH, Salt-SSH, native minion enrollment, state application and post-reboot management were not verified. No successful Salt compatibility claim is made. The exact owned QEMU process was stopped and its loopback listener closed. Test artifacts remain private for diagnosis. A future test should inspect the guest's network interface/driver and DHCP results via its console before retrying. Do not assume Debian compatibility implies Puppy package or service compatibility.
@@ -31,3 +33,12 @@ SSH, Salt-SSH, native minion enrollment, state application and post-reboot manag
 ## Vagrant VMware
 
 The upstream [issue 177](https://github.com/hashicorp/vagrant-vmware-desktop/issues/177) reports Workstation 26 detection failure. The [proposed fix](https://github.com/hashicorp/vagrant-vmware-desktop/pull/182) was open at review, with changes to registry-view selection, network-library lookup, SYSTEM identity and vmrest architecture. The released utility was not demonstrated with this Workstation version. Do not fabricate legacy registry aliases or downgrade the hypervisor. Review and test an official released fix in an isolated lab before declaring compatibility.
+
+
+### Isolated Packer and Salt-SSH follow-up
+
+The corrected TrixiePup64 11.4 Packer build completed in 2m22s with QEMU TCG, one vCPU and 1536 MiB RAM. A separate cold boot of the output using a disposable snapshot accepted strict, pinned key-only SSH. The guest reported Linux 6.12.74 and Python 3.13.5. Salt-SSH test.ping returned true, a synthetic file preview reported a new file, apply succeeded, and the repeat preview returned true with no changes.
+
+The guest's asynchronous firewall startup, OpenSSH's absolute-path requirement, the distribution's TCP-wrapper deny rule, and non-root ownership in a host-created ext4 savefile were separate failure points. The recipe now waits for the active firewall chain, inserts a gateway-scoped SSH rule, preserves hosts.allow with an sshd-only gateway exception, and sets root ownership in the savefile. StrictModes and password denial remain enabled. The original packet capture alone did not establish the final cause of all failures.
+
+This is a local QEMU/TCG Packer and direct Salt-SSH proof. Native minion enrollment, portable EF provider execution, other Puppy variants and VMware/VBox acceptance remain unverified. The boot requires the matching kernel and initrd. Image host keys must be rotated and independently pinned before using separate clones. The test used an owned disposable snapshot and bounded runtime.
