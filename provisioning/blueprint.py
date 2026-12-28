@@ -11,6 +11,7 @@ class Guest:
     box: str
     cpus: int = 1
     memory_mib: int = 2048
+    ssh_port: int = 2249
 
     def __post_init__(self):
         if not re.fullmatch(r"[a-z][a-z0-9-]{1,47}", self.name):
@@ -21,6 +22,8 @@ class Guest:
             raise ValueError("Invalid locally registered box")
         if type(self.cpus) is not int or not 1 <= self.cpus <= 4:
             raise ValueError("CPU outside lab bounds")
+        if type(self.ssh_port) is not int or not 1024 <= self.ssh_port <= 65535:
+            raise ValueError("Invalid loopback SSH port")
         if type(self.memory_mib) is not int or not 512 <= self.memory_mib <= 8192:
             raise ValueError("Memory outside lab bounds")
 

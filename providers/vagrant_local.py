@@ -58,9 +58,15 @@ class LocalVagrant:
         o=self.inspect(g,expected)
         if action=="deploy":
             if o["state"]!="absent": raise ValueError("Guest exists")
+            import socket
+            with socket.socket() as probe:
+                try: probe.bind(("127.0.0.1",g.ssh_port))
+                except OSError: raise ValueError("Declared loopback port is occupied")
             boxes=self.call(["vagrant","box","list","--machine-readable"])
             # Explicit local box inventory is required. Never fetch a box implicitly.
-            if not any(line.split(",")[2:4]==["box-name",g.box] for line in boxes.splitlines()):
+            names=[line.split(",",3)[3] for line in boxes.splitlines() if len(line.split(",",3))==4 and line.split(",",3)[2]=="box-name"]
+            providers=[line.split(",",3)[3] for line in boxes.splitlines() if len(line.split(",",3))==4 and line.split(",",3)[2]=="box-provider"]
+            if g.box not in names or "virtualbox" not in providers:
                 raise ValueError("Box is not registered locally")
             p=self.project(g)
             p.mkdir(mode=0o700)
@@ -68,6 +74,7 @@ class LocalVagrant:
             text=('Vagrant.configure("2") do |config|\n'
                   f'  config.vm.box = {json.dumps(g.box)}\n'
                   '  config.vm.box_check_update = false\n'
+                  f'  config.vm.network "forwarded_port", guest: 22, host: {g.ssh_port}, host_ip: "127.0.0.1", auto_correct: false, id: "ssh"\n'
                   f'  config.vm.provider "virtualbox" do |vb|\n'
                   f'    vb.name = {json.dumps(g.name)}\n'
                   f'    vb.cpus = {g.cpus}\n    vb.memory = {g.memory_mib}\n'

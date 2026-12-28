@@ -2,6 +2,7 @@
 
 ## Unreleased · v0.2 development
 
+- Add validated read-only DR verification records with scope, revision, age and client proof.
 - Local review work on scoped provider lifecycle and recovery evidence.
 - Add bounded guest blueprints and authenticated local Vagrant preview, deploy, reconcile, standby and start routes. Live Vagrant acceptance is pending.
 
