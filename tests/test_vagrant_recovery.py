@@ -16,7 +16,7 @@ class PartialTests(unittest.TestCase):
             def run(args,**kw):
                 if args[1]=="list": out=f'"{g.name}" {{{UID}}}'
                 else: out=(f'UUID="{UID}"\nname="{g.name}"\nmemory={g.memory_mib}\n'
-                           f'cpus={g.cpus}\nForwarding(0)="ssh,tcp,127.0.0.1,{g.ssh_port},,22"\nVMState="poweroff"')
+                           f'cpus={g.cpus}\nnic1="nat"\nForwarding(0)="ssh,tcp,127.0.0.1,{g.ssh_port},,22"\nVMState="poweroff"')
                 return SimpleNamespace(returncode=0,stdout=out)
             provider=LocalVagrant(d,run)
             (p/"Vagrantfile").write_text(provider.template(g))
