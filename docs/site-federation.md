@@ -22,3 +22,8 @@ configuration. Disambiguate duplicate labels with stable IDs. Count a device
 once only when its transport identities are verified to refer to the same
 device. Show unverified mappings explicitly. These views and access controls
 remain planned until tested with independently managed sites.
+
+Keep **EnderFleet Command** as the product heading. Fleet Settings should
+edit the parent display name, and subfleet creation and scoped settings
+should edit child labels. Renaming must never alter stable IDs, membership,
+credentials or authority. Duplicate labels should show the stable ID.

@@ -38,6 +38,11 @@ The [site federation design](site-federation.md) describes proposed parent
 and child scopes, stable IDs and editable display names. Physical sibling
 syndic integration and scope-enforced child administration remain unverified.
 Designer deployment into a selected subfleet is a future acceptance scenario.
+Small Kubernetes/K3s worker and workload acceptance is also planned. Start
+with a bounded Fedora or CentOS Stream guest, and verify node management
+separately from workload health and restart behavior. Other distribution
+coverage is a community testing opportunity. No compatibility is inferred
+from an installer image alone.
 
 See the [compatibility matrix](compatibility.md) for limits. Please share
 sanitized provider versions, expected and actual results, and repeat evidence
