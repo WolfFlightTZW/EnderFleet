@@ -2,6 +2,9 @@
 
 ## Unreleased · v0.2 development
 
+- Add opt-in existing-resource libvirt and Docker lifecycle controls, with fixture tests.
+- Add read-only replica planning and document controller recovery and Phase 3 authority design.
+
 - Add opt-in local Windows provider bridge and guarded partial-project review.
 - Record VirtualBox lifecycle limitations and VMware, Kaggle and ARM64 acceptance plans.
 

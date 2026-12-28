@@ -22,7 +22,7 @@ not prove recovery.
 
 A future readiness display could distinguish never tested, partial, failed,
 stale, verified replica and verified full failover independently of health.
-This display and full failover validation remain unimplemented.
+The review branch provides a read-only evidence display. Full failover validation remains unimplemented.
 
 ## Demo sequence
 

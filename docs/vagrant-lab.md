@@ -37,5 +37,6 @@ WSL interop and the standard installation locations. It does not grant access
 or install tools. Windows and WSL must run as the same authorized operator.
 Use a dedicated lab root with restricted Windows ACLs. The box version defaults
 to 0; set box_version explicitly for other registered versions. Inspect the
-actual provider inventory before approval. A failed deployment can leave a
+actual provider inventory before approval. A deployment intent is written before launch. Recovery requires matching intent,
+template, UUID, resources and loopback forwarding. A failed deployment can leave a
 partial project; inspect it before any manual cleanup.

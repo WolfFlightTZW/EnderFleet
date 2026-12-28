@@ -32,3 +32,11 @@ implementations are optional community directions.
 [Unattended workflow proposal](unattended-workflows.md) describes scoped prior approval and audit requirements.
 
 See [v0.2 acceptance and backlog](v0.2-acceptance.md) for evidence boundaries.
+
+## Phase 3 policy design
+
+See [orchestration authorization](orchestration-policy.md) for scoped
+operator authority, restrictive overrides, separately approved DR and
+acceptance criteria. [Controller recovery](controller-recovery.md) describes
+the proposed isolated backup and migration exercise. Neither enables
+automatic live actions.
