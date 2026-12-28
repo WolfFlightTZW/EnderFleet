@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Add opt-in durable read-only polling, scoped remediation contracts, a
+  scheduled-policy review queue and bounded service diagnostics.
+- Document isolated native beacon/repair tests, provider and recovery
+  limitations, and planned site federation. Live automatic remediation and
+  physical subfleet integration remain unverified.
+- See [development update](docs/development-update.md).
+
+- Add opt-in browser-independent read-only polling, protected diagnostic
+  summaries, and a persistent scheduled-policy review queue.
+- Add scoped remediation contracts and isolated native beacon acceptance
+  evidence. The example reactor previews only; live automatic execution is
+  disabled in the portable web application.
+- Document provider recovery boundaries and future site-scoped fleet names
+  and hierarchy. Physical cross-site deployment remains unverified.
+
 - Scheduled remediation is a design proposal. No live scheduler or reactor
   is enabled. See [policy](docs/orchestration-policy.md).
 

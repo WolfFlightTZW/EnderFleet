@@ -41,6 +41,14 @@ def create_app(config=None, auth_dir=None, port=8765):
     install_qemu_lab(app, authorize, TOKEN)
     from monitor_view import install as install_monitor
     install_monitor(app, config, authorize, TOKEN)
+    from schedule_view import install as install_schedule
+    install_schedule(app, config, authorize, TOKEN)
+    from policy_detail import install as install_policy_detail
+    install_policy_detail(app, config, authorize, TOKEN)
+    from poll_view import install as install_poll_view
+    install_poll_view(app)
+    from remediation_diagnostics import install as install_diagnostics
+    install_diagnostics(app, config, authorize, TOKEN)
     from insight_view import install as install_insight
     install_insight(app, config, authorize, TOKEN)
     from scoped_view import install as install_scoped

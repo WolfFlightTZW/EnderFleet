@@ -10,7 +10,24 @@ FORM = """<!doctype html><title>EnderFleet access</title>
 <h1>EnderFleet · {{ 'Create administrator' if setup else 'Sign in' }}</h1>
 <p>{{ error }}</p><form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
 <input type="password" name="password" minlength="12" required autocomplete="{{ 'new-password' if setup else 'current-password' }}">
-<button>{{ 'Create administrator' if setup else 'Sign in' }}</button></form>"""
+<button>{{ 'Create administrator' if setup else 'Sign in' }}</button></form>
+<p id="status" role="alert"></p>
+<script>
+// Submit through the normal CSRF-protected endpoint. Fetch sends the
+// same-origin Origin header without relaxing the referrer policy.
+document.querySelector('form').addEventListener('submit',async e=>{
+ e.preventDefault();let form=e.currentTarget,button=form.querySelector('button');
+ button.disabled=true;
+ try{
+  let r=await fetch('/auth',{method:'POST',body:new URLSearchParams(new FormData(form)),
+   credentials:'same-origin',redirect:'follow'});
+  if(r.redirected && new URL(r.url).origin===location.origin){location.href='/';return}
+  if(!r.ok)throw Error('Sign-in failed · HTTP '+r.status);
+  document.querySelector('#status').textContent='Sign-in failed. Check your password.';
+ }catch(err){document.querySelector('#status').textContent=String(err)}
+ finally{button.disabled=false}
+});
+</script>"""
 
 def install(app, directory, port=8767, token=None):
     root = Path(directory).expanduser()

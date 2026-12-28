@@ -12,3 +12,12 @@ persistent conversation storage, diagram editor, source research or deployment
 authority. Placement choices describe a plan and require provider preflight.
 The fuller [acceptance specification](designer-acceptance.md) remains planned.
 No LLM credentials or network access are needed.
+
+## Future multi-site acceptance
+
+After independent physical subfleets are verified, test adding a third
+device to one explicitly selected site through Designer. Use stable site IDs
+and editable display labels for placement. Review capacity and enrollment
+scope, then verify the new device appears only in the intended site. Check
+that sibling and parent membership remain unchanged. This scenario is
+planned and has not been demonstrated by the current Designer prototype.
