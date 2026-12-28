@@ -2,6 +2,10 @@
 
 ## Unreleased · v0.2 development
 
+- Specify the proposed conversational Infrastructure Designer and isolated DNS acceptance scenario.
+- Record direct VMware, Packer ISO and NoCloud/QEMU application acceptance, including limitations of the Puppy persistent-boot test. These direct-tool results do not certify portable EF execution.
+- Add a sequential provider acceptance contract and evidence for identity, role convergence and cleanup.
+
 - Add authenticated metadata-only controller and replica recovery planning with validation tests.
 
 - Add opt-in existing-resource libvirt and Docker lifecycle controls, with fixture tests.
