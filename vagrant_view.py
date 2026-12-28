@@ -30,7 +30,7 @@ def install(app,authorize,token):
     pending={}
     lock=threading.Lock()
     @app.get("/vagrant")
-    def page():
+    def vagrant_lab_page():
         try:
             cfg=configured()
             names=sorted(cfg[1]) if cfg else []
