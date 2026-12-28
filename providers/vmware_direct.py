@@ -16,6 +16,11 @@ def vmx_uuid(path):
     return uuid.UUID(hex=re.sub(r"[^0-9a-fA-F]", "", match.group(1))).hex
 
 
+def pending_uuid(path):
+    # Workstation can assign the clone BIOS UUID on first power-on.
+    return bool(re.search(r'^uuid\.bios\s*=\s*""\s*$', path.read_text(encoding="utf-8"), re.M))
+
+
 class VMwareDirect:
     def __init__(self, root, template, name, template_uuid, runner=subprocess.run):
         self.root = Path(root).resolve()
@@ -48,6 +53,13 @@ class VMwareDirect:
         if not self.project.exists():
             return {"state": "absent"}
         marker = self.project / "identity.json"
+        intent = self.project / "intent.json"
+        if not marker.exists() and intent.is_file() and self.vmx.is_file() and not self.vmx.is_symlink():
+            r = json.loads(intent.read_text())
+            if (r == {"name":self.name,"template":str(self.template),"template_uuid":self.template_uuid}
+                    and pending_uuid(self.vmx) and self.vmx not in running):
+                return {"state":"pending-first-start"}
+            raise ValueError("Partial clone identity requires review")
         if not marker.is_file() or not self.vmx.is_file() or self.vmx.is_symlink():
             raise ValueError("Partial project requires review")
         r = json.loads(marker.read_text())
@@ -69,6 +81,8 @@ class VMwareDirect:
             (self.project / "intent.json").write_text(json.dumps({"name": self.name,
                 "template": str(self.template), "template_uuid": self.template_uuid}))
             self.call("clone", self.template, self.vmx, "full", "-cloneName=" + self.name)
+            if pending_uuid(self.vmx):
+                return self.inspect()
             ident = vmx_uuid(self.vmx)
             if ident == self.template_uuid:
                 raise ValueError("Clone identity not distinct")
@@ -77,6 +91,14 @@ class VMwareDirect:
             return self.inspect()
         if operation == "reconcile" and observed["state"] in ("running","stopped"):
             return observed
+        if operation == "start" and observed["state"] == "pending-first-start":
+            self.call("start", self.vmx, "nogui")
+            ident = vmx_uuid(self.vmx)
+            if ident == self.template_uuid or self.vmx not in self.running():
+                raise ValueError("First boot identity requires review")
+            (self.project / "identity.json").write_text(json.dumps({"name": self.name,
+                "template": str(self.template), "template_uuid": self.template_uuid, "uuid": ident}))
+            return self.inspect()
         if operation == "start" and observed["state"] == "stopped":
             self.call("start", self.vmx, "nogui")
             wanted = "running"

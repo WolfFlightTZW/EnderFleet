@@ -32,7 +32,9 @@ class QemuLab:
     def call(self, args, timeout=90):
         p = self.run(args, capture_output=True, text=True, timeout=timeout,
                      stdin=subprocess.DEVNULL, check=False)
-        if p.returncode or len(p.stdout) > 2_000_000:
+        if p.returncode:
+            raise ValueError("Provider command failed; inspect local provider logs before retry")
+        if len(p.stdout) > 2_000_000:
             raise ValueError("Command failed; inspect provider before retry")
         return p.stdout.strip()
 
@@ -55,6 +57,12 @@ class QemuLab:
         r = self.record()
         if not self.project.exists() and not matches:
             return {"state":"absent"}
+        if (r and not matches and r["uuid"] not in inv and
+                (self.project / "detached.json").is_file()):
+            detached=json.loads((self.project / "detached.json").read_text())
+            if detached != {"uuid":r["uuid"]}:
+                raise ValueError("Detached identity mismatch")
+            return {"state":"detached","uuid":r["uuid"]}
         if not r or matches != [r["uuid"]] or inv.get(r["uuid"]) != self.name:
             raise ValueError("Unverified or partial guest; inspect manually")
         xml = ET.fromstring(self.call(self.virsh + ["dumpxml", r["uuid"]]))
@@ -67,7 +75,10 @@ class QemuLab:
             f"user,id=efnet,hostfwd=tcp:127.0.0.1:{self.port}-:22" not in args):
             raise ValueError("Domain configuration drift")
         state = self.call(self.virsh + ["domstate", r["uuid"]])
-        return {"state":{"running":"running","shut off":"stopped"}.get(state,"unknown"),"uuid":r["uuid"]}
+        info = self.call(self.virsh + ["dominfo", r["uuid"]])
+        saved = bool(re.search(r"Managed save:\s+yes", info))
+        return {"state":{"running":"running","shut off":"stopped"}.get(state,"unknown"),
+                "uuid":r["uuid"], "managed_save":saved}
 
     def deploy(self):
         if self.inspect()["state"] != "absent": raise ValueError("Guest already exists")
@@ -128,11 +139,28 @@ class QemuLab:
         if o!=reviewed: raise ValueError("Provider observation changed")
         if operation=="deploy" and o["state"]=="absent": return self.deploy()
         if operation=="reconcile" and o["state"]=="running": return o
+        if operation=="undeploy" and o["state"]=="stopped":
+            # Remove registration only. Preserve the project, disk and external data.
+            marker=self.project/"detached.json"
+            if marker.exists(): raise ValueError("Unexpected detach journal")
+            info=self.call(self.virsh+["dominfo",o["uuid"]])
+            args=self.virsh+["undefine",o["uuid"]]
+            if re.search(r"Managed save:\s+yes",info):
+                raise ValueError("Saved memory requires separate review before detaching")
+            self.call(args)
+            if o["uuid"] in self.inventory():
+                raise ValueError("Undefine outcome unverified")
+            marker.write_text(json.dumps({"uuid":o["uuid"]}))
+            return self.inspect()
         if operation=="start" and o["state"]=="stopped": cmd="start"; wanted="running"
         elif operation=="standby" and o["state"]=="running": cmd="shutdown"; wanted="stopped"
         else: raise ValueError("Operation not valid")
-        self.call(self.virsh+[cmd,o["uuid"]])
-        for _ in range(60):
+        if cmd=="shutdown":
+            # Lab standby saves RAM and disk state for a reversible resume.
+            # This is not a guest OS shutdown.
+            cmd="managedsave"
+        self.call(self.virsh+[cmd,o["uuid"]],timeout=180)
+        for _ in range(120):
             after=self.inspect()
             if after["state"]==wanted: return after
             time.sleep(1)
@@ -157,21 +185,53 @@ class QemuLab:
     - makedirs: true
     - mode: '0644'
     - contents: 'EnderFleet synthetic file fixture'
+/etc/systemd/system/enderfleet-file-lab.service:
+  file.managed:
+    - mode: '0644'
+    - contents: |
+        [Unit]
+        Description=EnderFleet synthetic file lab
+        [Service]
+        ExecStart=/usr/bin/python3 -m http.server 8088 --bind 127.0.0.1 --directory /opt/enderfleet-demo
+        DynamicUser=yes
+        NoNewPrivileges=yes
+        [Install]
+        WantedBy=multi-user.target
+enderfleet-file-lab-reload:
+  cmd.run:
+    - name: systemctl daemon-reload
+    - onchanges:
+      - file: /etc/systemd/system/enderfleet-file-lab.service
+enderfleet-file-lab:
+  service.running:
+    - name: enderfleet-file-lab
+    - enable: true
+    - require:
+      - cmd: enderfleet-file-lab-reload
+      - file: /opt/enderfleet-demo/message.txt
 """)
         (cfg/"master").write_text(json.dumps({"log_file":str(cfg/"ssh.log"),"cachedir":str(cfg/"cache"),"pki_dir":str(cfg/"pki"),
             "sock_dir":str(cfg/"sock"),"file_roots":{"base":[str(roots)]},"roster_file":str(cfg/"roster")}))
         (cfg/"roster").write_text(json.dumps({self.name:{"host":"127.0.0.1","port":self.port,
             "user":"labadmin","priv":str(self.project/"client")}}))
         wrapper=cfg/"salt-ssh-lab.py"
-        wrapper.write_text("import multiprocessing\nmultiprocessing.set_start_method('fork')\nfrom salt.scripts import salt_ssh\nif __name__ == '__main__': salt_ssh()\n")
+        wrapper.write_text("""import multiprocessing
+multiprocessing.set_start_method('fork')
+import salt.utils.url
+_create = salt.utils.url.create
+def create(path, saltenv=None):
+    # Python 3.14 changed urlunparse('file', ...) for relative paths.
+    # Salt's URL helper expects the three-slash file URL form.
+    from urllib.parse import urlencode
+    path = path.replace('\\\\', '/')
+    return 'salt://' + path + ('?' + urlencode({'saltenv':saltenv}) if saltenv else '')
+salt.utils.url.create = create
+from salt.scripts import salt_ssh
+if __name__ == '__main__': salt_ssh()
+""")
         import sys
         return self.call([sys.executable,str(wrapper),"-c",str(cfg),"--log-file="+str(cfg/"ssh.log"),"--sudo","--rand-thin-dir",
             "--ssh-option=BatchMode=yes","--ssh-option=IdentitiesOnly=yes",
             "--ssh-option=StrictHostKeyChecking=yes",
             "--ssh-option=UserKnownHostsFile="+str(self.project/"known_hosts"),
             "--out=json",self.name,function,*args],timeout=180)
-
-
-
-
-

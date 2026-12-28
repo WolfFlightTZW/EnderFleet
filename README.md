@@ -2,10 +2,11 @@
 
 The Salt-powered infrastructure control plane.
 
-This early public-release candidate provides a local authenticated
-inventory and ping interface for a selected Salt configuration. It also
-contains reusable planning and validation components for future provisioning
-and recovery integration. It does not deploy infrastructure from the UI. Reviewed minion roles can apply explicitly registered states.
+This v0.2 community development alpha provides an authenticated local Salt
+console, discovery and state evidence, reviewed minion roles, and opt-in
+local lab provider controls. Provider and recovery coverage varies by route.
+Read the [capability matrix](docs/compatibility.md) before connecting targets.
+The alpha is intended for isolated evaluation.
 
 ## Verified clean-room mini-lab
 
@@ -56,7 +57,7 @@ recovery workflows shown are outside the portable alpha candidate.
 
 ## Release status
 
-The v0.1.0-alpha candidate is intended for isolated evaluation on a trusted
+The v0.2 development alpha is intended for isolated evaluation on a trusted
 local controller. It is not production-ready. The operational demonstration
 includes integrations beyond this portable candidate. See the
 [release notes](docs/release-notes.md), [security boundaries](docs/security.md)
@@ -74,9 +75,9 @@ more visible, reproducible and recoverable.
 Licensed under Apache License 2.0. See LICENSE, NOTICE and [dependency notices](docs/licenses.md).
 
 See [roadmap](docs/roadmap.md), [coverage testing](docs/coverage-testing.md),
-[private sync](docs/development-sync.md) and [changelog](CHANGELOG.md).
+[development sync](docs/development-sync.md) and [changelog](CHANGELOG.md).
 [Discover existing](docs/discover-existing.md) is a read-only inventory and role-suggestion prototype. Readiness and grain views are read-only. Standalone Salt-SSH does not require
-a running master daemon. Full provider workflows remain outside this alpha.
+a running master daemon. Provider workflows require explicit local configuration and vary in verification.
 
 See [Reviewed minion roles](docs/reviewed-roles.md) for first-time registration and approval semantics.
 

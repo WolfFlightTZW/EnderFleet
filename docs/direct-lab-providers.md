@@ -50,8 +50,13 @@ on this route. An interrupted create may leave files for operator review.
 
 The QEMU lab page also provides a fixed synthetic file-role preview/apply,
 Salt ping and file proof. The direct-provider route covers lifecycle only.
-The VMware adapter has mocked route and lifecycle tests. Direct VMware
-and NoCloud lab tests used the underlying tools and Salt independently;
-the portable UI has not yet passed live end-to-end provider acceptance.
+The isolated VMware route passed start, reconcile, standby and resume with
+the same UUID. Workstation assigned the clone UUID at first boot, so the
+updated first-boot path is fixture-tested. Guest Salt enrollment and application
+verification through that route remain unverified. The isolated libvirt route
+passed deployment, Salt file-role convergence and client checksum checks.
+Saved-state resume lost networking; a separately performed cold start restored
+connectivity with the same UUID. Managed-save is not an OS shutdown. Detaching
+a saved domain is blocked until its saved memory is separately reviewed.
 See [acceptance evidence](provider-acceptance-evidence.md) and
 [the sequential plan](sequential-provider-acceptance.md).

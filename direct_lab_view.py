@@ -63,7 +63,7 @@ def install(app, authorize, token):
                 obs=lab.inspect()
                 allowed=((op=="deploy" and obs["state"]=="absent") or
                          (op=="reconcile" and obs["state"]=="running") or
-                         (op=="start" and obs["state"]=="stopped") or
+                         (op=="start" and obs["state"] in ("stopped","pending-first-start")) or
                          (op=="standby" and obs["state"]=="running"))
                 approval=None
                 if allowed:

@@ -47,3 +47,17 @@ Test policy precedence and revocation with synthetic events. Prove that
 restricted states cannot run under a broader rule, conflicting rules fail
 closed, expired backups block recovery and retries remain bounded. Demonstrate
 isolated restore and client verification without touching the primary.
+
+## Next policy increment
+
+The proposed dispositions are defer, recommended, active immediate and
+scheduled. Scheduled work needs explicit approval of an absolute time,
+relative delay or recurring maintenance window, a timezone, and a durable
+visible cancellable queue. At execution, recheck the fresh condition, state
+revision, approval, revocation and workload constraints. Skip resolved drift.
+This queue is planned and is not enabled in this alpha.
+
+Validated event-condition-action templates may cover service, file and package
+states. User-defined Salt checks and reactors require explicit review and
+bounded effects. Never execute arbitrary event payloads as commands. Live
+automatic and scheduled remediation require isolated acceptance before use.

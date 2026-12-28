@@ -1,6 +1,6 @@
 # Compatibility matrix
 
-## Portable alpha
+## v0.1 portable alpha baseline
 
 | Capability | Status |
 |---|---|
@@ -8,7 +8,7 @@
 | Salt ping, grains, package version, uptime | Read-only query console |
 | Native minion registered SLS | Preview and explicit apply |
 | Windows SSH commands | Not included in portable alpha |
-| Provider lifecycle | Synthetic planning only |
+| Provider lifecycle | Opt-in local lab controls; uneven live coverage |
 | Recovery | Planning and synthetic fixtures |
 
 ## Verified clean-room controller
@@ -28,14 +28,28 @@ successful file repair is separate evidence.
 ## v0.2 review and direct-provider evidence
 
 See [sequential acceptance](sequential-provider-acceptance.md) and
-[actual results and limitations](provider-acceptance-evidence.md). Direct VMware
-Workstation, Packer VMware ISO and NoCloud/QEMU tests passed application and
-repeat checks using vendor tools and Salt-SSH. These tests do not establish
-portable EF UI execution. The VirtualBox resume and application acceptance
-remain incomplete. Puppy persistent boot passed, but SSH connectivity and
-Salt management remain unverified. Vagrant VMware utility compatibility remains
-unverified. Other controller OSes need acceptance tests.
-
-The v0.2 review branch adds scoped libvirt and Docker lifecycle controls with
-fixture tests. See [scoped providers](scoped-providers.md) and
+[actual results and limitations](provider-acceptance-evidence.md).
+The portable provider routes have different levels of verification.
+See [scoped providers](scoped-providers.md) and
 [the acceptance matrix](v0.2-acceptance.md).
+
+## v0.2 community alpha · capability boundaries
+
+| Track | Live scope | Fixture / partial / planned |
+|---|---|---|
+| Discovery and adoption | Independent Ubuntu WSL lab: native and SSH ping, grains, reviewed synthetic role apply and zero-change repeat | Read-only application observations and draft-only adoption; role ownership remains uncertain |
+| Providers | Isolated libvirt/KVM: EF deploy, Salt-SSH file/service, HTTP checksum, drift repair, repeat and detach. Workstation: EF start/reconcile/standby/resume on one clone | VMware first-boot UUID assignment fix is fixture-tested; portable guest enrollment and role proof remain open. Saved-state KVM networking failed; a separate cold start retained identity. Vagrant resume and application acceptance remain incomplete. Docker lifecycle is fixture-tested |
+| Monitoring and orchestration | No continuous operational rollout in this portable build | Bounded manual polling, beacon parsing and policy evaluation are fixture-tested. No live automatic or scheduled remediation or reactor is enabled. Storage classification is read-only |
+| Designer and recovery | Separate lab archive restore and client verification were performed with operational tooling | Conversational draft and metadata-only recovery planning are fixture-tested. No portable restore, failover or controller migration has been proven. Diagram editor and deployment from conversation remain planned |
+
+Puppy cold-boot SSH and Salt-SSH passed on a private disposable image. Native
+Salt 3008.6 also passed an experimental reconnect and file repeat. Puppy is
+outside the Salt supported-platform matrix. Salt and Python versions matter
+for the SSH thin runtime and URL handling. Verify the exact combination before
+use. Vagrant's VMware Utility detection on newer Workstation versions remains
+unverified. No registry aliases or downgrades are recommended.
+
+These results describe bounded labs, not certification. Other OSes, provider
+versions, Windows guests, ARM hardware, Kubernetes, Kaggle integration and
+cross-provider migration need independent tests. Please contribute sanitized
+version, reproduction, failure and repeat evidence.

@@ -1,6 +1,22 @@
 # Changelog
 
-## Unreleased · v0.2 development
+## Unreleased
+
+- Scheduled remediation is a design proposal. No live scheduler or reactor
+  is enabled. See [policy](docs/orchestration-policy.md).
+
+## v0.2.0-alpha · community development
+
+- Add opt-in provider review routes, state discovery, adoption drafts,
+  bounded monitoring, storage classification and recovery evidence.
+- Add conversational design drafts and scoped policy evaluation.
+- Verify isolated EF libvirt deployment, Salt file convergence, client
+  checksum and drift repair. Saved-state networking failed; cold start passed.
+- Verify Workstation lifecycle after separate first-boot identity handling.
+  The corrected first-boot route is fixture-tested. VMware guest role
+  verification through EF remains unverified.
+- Record experimental Puppy Salt-SSH and native-minion results. See
+  [compatibility](docs/compatibility.md) for scope and limitations.
 
 - Add authenticated opt-in direct VMware and QEMU lifecycle review routes. VMware clone and identity behavior is fixture-tested; live portable execution remains unverified.
 - Verify a corrected Puppy Packer build, strict SSH after cold boot, and Salt-SSH synthetic file convergence. Document firewall, TCP-wrapper and savefile ownership fixes and remaining compatibility limits.

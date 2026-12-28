@@ -48,6 +48,29 @@ The runtime and configuration occupied about 237 MiB in the guest. The guest had
 
 The upstream [issue 177](https://github.com/hashicorp/vagrant-vmware-desktop/issues/177) reports Workstation 26 detection failure. The [proposed fix](https://github.com/hashicorp/vagrant-vmware-desktop/pull/182) was open at review, with changes to registry-view selection, network-library lookup, SYSTEM identity and vmrest architecture. The released utility was not demonstrated with this Workstation version. Do not fabricate legacy registry aliases or downgrade the hypervisor. Review and test an official released fix in an isolated lab before declaring compatibility.
 
-## Portable QEMU route prerequisite check
+## Earlier portable QEMU prerequisite check
 
 An isolated authenticated Flask test client reached the direct-provider page (200). Unauthenticated preview returned 401. The configured QEMU deploy preview returned 503 without creating a project. The underlying error was FileNotFoundError for virsh. This environment also lacks /dev/kvm. The current adapter requires a libvirt session and defines a KVM domain. Direct QEMU/TCG acceptance therefore does not establish EF deploy, reconcile, standby or restart acceptance. Run those operations on an explicitly configured libvirt/KVM lab with a verified cloud image. The route deliberately exposes no destroy operation.
+
+## Portable libvirt and Workstation acceptance
+
+An isolated authenticated EF instance deployed one KVM guest from a pinned
+cloud image. Salt-SSH ping, file/service preview and apply, independent HTTP
+SHA256 verification, zero-change repeat, synthetic file drift and repair all
+passed. Reconcile retained the same UUID. Managed-save resume lost guest
+network connectivity. A separately performed cold start retained the UUID and
+restored the HTTP checksum. EF detached the stopped registration while
+preserving the disk and base. Only the owned test project was then removed.
+The adapter now reports saved memory and refuses to discard it on detach.
+The SSH helper was adjusted for the tested Salt/Python runtime. Verify other
+versions before use.
+
+Workstation full clone created a distinct disposable VM. BIOS UUID was empty
+until first power-on, so the original deploy returned an unverified result.
+After checking the exact owned project, first boot and identity recording were
+performed separately. EF then verified start, reconcile, graceful standby,
+resume and another reconcile with the same UUID. Native VMware deletion of
+the exact stopped clone succeeded. No running VM or test listener remained.
+The corrected first-boot route is fixture-tested; portable VMware guest
+enrollment, role application and client verification remain unverified.
+The temporary MSI folder was retained for evidence and tooling review.
