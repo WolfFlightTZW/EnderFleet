@@ -55,6 +55,8 @@ def create_app(config=None, auth_dir=None, port=8765):
     install_roles(app, config, authorize, TOKEN)
     from console import install as install_console
     install_console(app, config, authorize, TOKEN)
+    from direct_lab_view import install as install_direct_labs
+    install_direct_labs(app, authorize, TOKEN)
     from provider_view import install as install_provider
     install_provider(app, authorize)
 
@@ -65,7 +67,7 @@ def create_app(config=None, auth_dir=None, port=8765):
         {% for t in inventory.targets %}<p>{{t.id}} · {{t.transport}}
         <button data-id="{{t.id}}" data-transport="{{t.transport}}">Ping</button></p>{% endfor %}
         {% for w in inventory.warnings %}<p>{{w}}</p>{% endfor %}
-        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/state-insight">State evidence &amp; adoption</a> · <a href="/monitoring">Monitoring</a> · <a href="/design-new">Design new</a> · <a href="/discover-existing">Discover existing</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a> · <a href="/console">Salt console</a> · <a href="/provider-lab">Provider planning</a> · <a href="/vagrant">Vagrant lab</a> · <a href="/scoped-providers">Scoped providers</a> · <a href="/docker-lab">Disposable Docker lab</a> · <a href="/qemu-lab">QEMU lab</a> · <a href="/recovery-evidence">Recovery evidence</a> · <a href="/recovery-planning">Recovery planning</a>
+        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/state-insight">State evidence &amp; adoption</a> · <a href="/monitoring">Monitoring</a> · <a href="/design-conversation">Design conversation</a> · <a href="/design-new">Design template</a> · <a href="/discover-existing">Discover existing</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a> · <a href="/console">Salt console</a> · <a href="/direct-labs">Direct lab providers</a> · <a href="/provider-lab">Provider planning</a> · <a href="/vagrant">Vagrant lab</a> · <a href="/scoped-providers">Scoped providers</a> · <a href="/docker-lab">Disposable Docker lab</a> · <a href="/qemu-lab">QEMU lab</a> · <a href="/recovery-evidence">Recovery evidence</a> · <a href="/recovery-planning">Recovery planning</a>
         <button id="logout">Sign out</button>
         <script>
         const token = {{ token|tojson }};
@@ -104,6 +106,3 @@ if __name__ == "__main__":
     if not 1024 <= port <= 65535:
         raise ValueError("Invalid local port")
     create_app(port=port).run(host="127.0.0.1", port=port, threaded=True)
-
-
-
