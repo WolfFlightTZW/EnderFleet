@@ -33,6 +33,8 @@ def create_app(config=None, auth_dir=None, port=8765):
 
     from inventory_audit import install as install_audit
     install_audit(app, config, authorize, TOKEN)
+    from vagrant_view import install as install_vagrant
+    install_vagrant(app, authorize, TOKEN)
     install_grains(app, config, authorize, TOKEN)
     install_readiness(app, config)
     from provisioning.minion_roles import install as install_roles
@@ -49,7 +51,7 @@ def create_app(config=None, auth_dir=None, port=8765):
         {% for t in inventory.targets %}<p>{{t.id}} · {{t.transport}}
         <button data-id="{{t.id}}" data-transport="{{t.transport}}">Ping</button></p>{% endfor %}
         {% for w in inventory.warnings %}<p>{{w}}</p>{% endfor %}
-        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/discover-existing">Discover existing</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a> · <a href="/console">Salt console</a> · <a href="/provider-lab">Provider planning</a>
+        <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/discover-existing">Discover existing</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a> · <a href="/console">Salt console</a> · <a href="/provider-lab">Provider planning</a> · <a href="/vagrant">Vagrant lab</a>
         <button id="logout">Sign out</button>
         <script>
         const token = {{ token|tojson }};

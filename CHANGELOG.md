@@ -3,6 +3,7 @@
 ## Unreleased · v0.2 development
 
 - Local review work on scoped provider lifecycle and recovery evidence.
+- Add bounded guest blueprints and authenticated local Vagrant preview, deploy, reconcile, standby and start routes. Live Vagrant acceptance is pending.
 
 ## [v0.1.0-alpha](https://github.com/WolfFlightTZW/EnderFleet/releases/tag/v0.1.0-alpha) · 2026-12-27
 
