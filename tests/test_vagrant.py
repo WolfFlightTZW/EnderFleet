@@ -26,7 +26,8 @@ class VagrantTests(unittest.TestCase):
             def run(a,**kw):
                 class R: returncode=0; stdout=""
                 r=R()
-                r.stdout=f'"demo-guest" {{{ident}}}' if a[1]=="list" else f'UUID="{ident}"\nname="demo-guest"\nVMState="running"'
+                r.stdout=f'"demo-guest" {{{ident}}}' if a[1]=="list" else (f'UUID="{ident}"\nname="demo-guest"\nmemory={g.memory_mib}\n'
+                    f'cpus={g.cpus}\nnic1="nat"\nForwarding(0)="ssh,tcp,127.0.0.1,{g.ssh_port},,22"\nVMState="running"')
                 return r
             v=LocalVagrant(d,run)
             self.assertEqual(v.execute(g,"reconcile",ident,g.digest())["uuid"],ident)

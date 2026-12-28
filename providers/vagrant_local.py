@@ -53,9 +53,13 @@ class LocalVagrant:
             ident=str(uuid.UUID(idpath.read_text().strip()))
             if matches!=[ident]: raise ValueError("Partial project identity mismatch")
             info=self.call(["VBoxManage","showvminfo",ident,"--machinereadable"])
-            if (f'UUID="{ident}"' not in info or f'name="{g.name}"' not in info
-                or f'memory={g.memory_mib}' not in info or f'cpus={g.cpus}' not in info
-                or f'"ssh,tcp,127.0.0.1,{g.ssh_port},,22"' not in info):
+            lines=set(info.splitlines())
+            if (f'UUID="{ident}"' not in lines or f'name="{g.name}"' not in lines
+                or f'memory={g.memory_mib}' not in lines or f'cpus={g.cpus}' not in lines
+                or f'"ssh,tcp,127.0.0.1,{g.ssh_port},,22"' not in info
+                or 'nic1="nat"' not in lines
+                or any(line.startswith('nic') and '="none"' not in line
+                       for line in lines if re.match(r"nic[2-8]=",line))):
                 raise ValueError("Partial project configuration mismatch")
             return dict(verified=True,identity_verified=True,state="partial",uuid=ident,project_exists=True)
         record=json.loads(marker.read_text())
@@ -66,8 +70,14 @@ class LocalVagrant:
         if not actual_id.is_file() or actual_id.read_text().strip()!=ident:
             raise ValueError("Vagrant project identity mismatch")
         info=self.call(["VBoxManage","showvminfo",ident,"--machinereadable"])
-        if f'UUID="{ident}"' not in info or f'name="{g.name}"' not in info:
+        if (f'UUID="{ident}"' not in info.splitlines() or
+            f'name="{g.name}"' not in info.splitlines()):
             raise ValueError("VirtualBox identity mismatch")
+        if (f'memory={g.memory_mib}' not in info.splitlines() or
+            f'cpus={g.cpus}' not in info.splitlines() or
+            f'"ssh,tcp,127.0.0.1,{g.ssh_port},,22"' not in info or
+            'nic1="nat"' not in info.splitlines()):
+            raise ValueError("Verified guest configuration drifted")
         m=re.search(r'^VMState="([^"]+)"',info,re.M)
         state={"running":"running","poweroff":"stopped","saved":"saved"}.get(m[1] if m else "", "transition")
         return dict(verified=True,identity_verified=True,state=state,uuid=ident)
