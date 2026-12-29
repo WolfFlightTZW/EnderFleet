@@ -30,3 +30,31 @@ Review this effect before approving. No automatic restart or cleanup occurs.
 Tests use injected provider commands. Live QEMU and Docker acceptance for this
 portable adapter remains pending. The separate operational lab results do not
 establish portable adapter acceptance.
+
+## Unattended guest boot readiness
+
+For an Omarchy guest, select and document the boot-unlock policy before
+deployment or recovery. Acceptance requires a cold boot, successful SSH and
+Salt enrollment without interactive desktop login, and verification that
+declared workloads resume. A running hypervisor or an open SSH port alone does
+not establish application readiness.
+
+For encrypted guests, consider a virtual TPM with a protected, persistent
+state and an appropriate measured-boot policy, or a separately secured
+network-bound unlock service. Verify hypervisor support and network availability
+before choosing either. Retain a locally tested human recovery passphrase and
+protect recovery material and backups outside the guest. Never reuse
+credentials across guests or store unlock secrets in Git.
+
+Omarchy's passwordless-login utility can embed an unencrypted LUKS unlock key
+in boot images. Its one- or three-boot grants limit normal exposure time, and
+its permanent setting remains active until disabled. Copies of boot images
+remain sensitive until the corresponding LUKS slot is revoked. Use this only
+as an explicitly approved isolated-lab exception with the physical theft risk
+understood. Review wake and desktop login behavior separately.
+
+These are acceptance criteria and options. Unattended Omarchy guest boot and
+recovery have not been verified by this portable adapter. Record the selected
+policy, cold-boot result, service checks, fallback and rollback before declaring
+the guest ready. See [systemd enrollment](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html)
+and [network-bound disk encryption](https://docs.redhat.com/en/documentation/openshift_container_platform/4.17/html/security_and_compliance/network-bound-disk-encryption-nbde).

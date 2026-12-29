@@ -20,6 +20,12 @@ revision, date, scope, identities, service and client checks, RTO, RPO and
 gaps. Repeat after material changes. Backups and healthy services alone do
 not prove recovery.
 
+For encrypted Omarchy replacements, include the
+[unattended boot policy](scoped-providers.md#unattended-guest-boot-readiness)
+in recovery acceptance. Verify a cold boot, SSH/Salt reachability and actual
+workload health with a protected human recovery path available. This guest
+scenario remains unverified.
+
 A future readiness display could distinguish never tested, partial, failed,
 stale, verified replica and verified full failover independently of health.
 The review branch provides a read-only evidence display. Full failover validation remains unimplemented.

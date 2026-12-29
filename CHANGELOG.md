@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Document encrypted Omarchy guest unattended-boot and recovery acceptance,
+  including protected recovery and explicit lab-only keyfile risks.
+
 - Record isolated two-site Salt syndic acceptance, scoped inventory and
   sampled child/parent beacon evidence. Full event and repair-receipt
   aggregation remains unverified.

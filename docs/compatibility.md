@@ -53,3 +53,6 @@ These results describe bounded labs, not certification. Other OSes, provider
 versions, Windows guests, ARM hardware, Kubernetes, Kaggle integration and
 cross-provider migration need independent tests. Please contribute sanitized
 version, reproduction, failure and repeat evidence.
+
+Omarchy encrypted-guest unattended boot remains unverified. See the
+[deployment readiness criteria](scoped-providers.md#unattended-guest-boot-readiness).
