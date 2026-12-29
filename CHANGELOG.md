@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Record isolated two-site Salt syndic acceptance, scoped inventory and
+  sampled child/parent beacon evidence. Full event and repair-receipt
+  aggregation remains unverified.
+- Document operational fleet display names separately from stable scope IDs
+  and the pending operator-selected third-guest Designer acceptance.
+
 - Add opt-in durable read-only polling, scoped remediation contracts, a
   scheduled-policy review queue and bounded service diagnostics.
 - Document isolated native beacon/repair tests, provider and recovery

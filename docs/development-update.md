@@ -34,10 +34,11 @@ worker or reactor. No automatic actions are enabled by default.
 
 ## Site federation
 
-The [site federation design](site-federation.md) describes proposed parent
-and child scopes, stable IDs and editable display names. Physical sibling
-syndic integration and scope-enforced child administration remain unverified.
-Designer deployment into a selected subfleet is a future acceptance scenario.
+The [site federation design](site-federation.md) records bounded physical
+two-site syndic evidence and the distinction between sampled event forwarding
+and full receipt delivery. The operational dashboard showed separate child
+cards and enforced scoped queries. Portable site provisioning and Designer
+deployment into a selected subfleet remain independently unverified.
 Small Kubernetes/K3s worker and workload acceptance is also planned. Start
 with a bounded Fedora or CentOS Stream guest, and verify node management
 separately from workload health and restart behavior. Other distribution
