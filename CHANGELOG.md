@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Document bounded weighted-routing rebuild evidence and remaining
+  [cluster acceptance gaps](docs/cluster-acceptance.md).
+
 - Clarify portable monitoring acceptance and execution limits in
   [monitoring coverage](docs/monitoring-increment.md).
 
