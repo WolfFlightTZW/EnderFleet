@@ -21,7 +21,7 @@ class HttpSmoke(unittest.TestCase):
                 s.bind(("127.0.0.1",0))
                 port=s.getsockname()[1]
             app=create_app(root,root/"auth",port)
-            server=make_server("127.0.0.1",port,app)
+            server=make_server("127.0.0.1",port,app,threaded=True)
             thread=threading.Thread(target=server.serve_forever,daemon=True)
             thread.start()
             base=f"http://127.0.0.1:{port}"
