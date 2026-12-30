@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record a bounded bidirectional replacement test through the isolated reviewed
+  orchestration routes, separately from the underlying provider baseline.
+
 - Allow recovery planning to recognize explicit provider readiness, with a
   regression test. Record the bounded logical database recovery in
   [reviewed guest acceptance](docs/reviewed-guest-acceptance.md).

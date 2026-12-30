@@ -56,3 +56,16 @@ failed. All five 1,000-request steady phases again returned 750/250, 1000/0,
 750/250, 0/1000 and 750/250. Both disposable backends were replaced and rejoined.
 The owned lab was removed after shutdown. This was a provider and Salt-SSH
 acceptance run. The two errors still prevent an uninterrupted-availability claim.
+
+## Reviewed orchestration route
+
+A separate isolated test exercised the authenticated application review/apply
+and lifecycle routes with a registered QEMU adapter. A load balancer and two
+backends were provisioned with reviewed Salt states. Each backend was
+independently stopped, destroyed, recreated with a fresh identity and rejoined.
+The independent HTTP probe recorded 1,268 correct responses over 357.49 seconds
+in this bounded run. Stable phases observed 75/25, 100/0, 75/25, 0/100 and
+75/25. Repeat Salt previews converged, and the owned guests and isolated switch
+were removed. This application-route test used an isolated authenticated test
+client, not the operational dashboard. It does not establish uninterrupted
+availability or load-balancer redundancy.
