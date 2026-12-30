@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Document isolated alternate-workload, file recovery and bounded K3s
+  workload recovery acceptance in the
+  [reviewed guest notes](docs/reviewed-guest-acceptance.md). Automatic Kubernetes
+  failure detection and persistent-volume recovery remain unverified.
+
 - Document the isolated reviewed QEMU new-guest deployment, independent
   workload check, convergence and VirtualBox boot limitation in
   [reviewed guest acceptance](docs/reviewed-guest-acceptance.md).

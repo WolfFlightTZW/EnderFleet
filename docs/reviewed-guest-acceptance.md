@@ -19,3 +19,20 @@ The isolated test used a reviewed operator action. Advisor output alone never
 authorizes deployment. Provider preview before creation cannot prove a remote
 Salt preview on a guest that does not yet exist. The state is previewed after
 verified enrollment and before apply.
+
+## Additional isolated lifecycle and workload checks
+
+An additional reviewed Ubuntu Server guest ran Apache. A synthetic managed
+file was deliberately changed and removed, then restored from reviewed state.
+Its SHA-256 matched a separately retained synthetic backup. Repeat previews
+showed no changes. This is a file-level recovery check, not a full machine
+backup or proof of recovery of arbitrary application data.
+
+The isolated Kubernetes acceptance used two disposable Linux guests, a K3s
+control plane and worker, provisioned through the reviewed guest route. Salt
+configuration converged on repeat. A client on the control plane verified the
+workload service before and after worker loss and rejoin. The test cordoned
+the worker and explicitly removed its workload pod to demonstrate replacement
+on the control plane. Automatic failure detection timing, control-plane HA,
+persistent-volume recovery and production Kubernetes support remain unverified.
+Both owned guests and their isolated network were removed after the test.
