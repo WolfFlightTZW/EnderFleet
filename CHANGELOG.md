@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add opt-in, digest-pinned private Docker acceptance routes using the existing
+  scoped lifecycle driver. Document the verified narrow workload and limits in
+  [Reviewed private containers](docs/reviewed-containers.md).
+
 - Record the bounded Vagrant and incremental existing-device Designer
   acceptance, including provider ingress evidence and conversational limits,
   in [Designer acceptance](docs/designer-incremental-acceptance.md).

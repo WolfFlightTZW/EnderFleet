@@ -10,11 +10,14 @@ NAME="ef-v02-disposable-web"
 PAGE="EnderFleet synthetic fixture"
 
 class DockerLab:
-    def __init__(self, root, runner=subprocess.run, sudo=False):
+    def __init__(self, root, runner=subprocess.run, sudo=False, *, name=NAME, image=IMAGE, script=None, page=PAGE):
         self.root=Path(root).resolve()
         if not self.root.is_dir(): raise ValueError("Existing isolated lab root required")
         self.run=runner
         self.prefix=(["sudo","-n"] if sudo else [])+["docker"]
+        if not re.fullmatch(r'ef-[a-z0-9-]{3,48}',name) or not re.fullmatch(r'[a-z0-9./_-]+@sha256:[0-9a-f]{64}',image):
+            raise ValueError('Invalid reviewed container identity')
+        self.name=name;self.image=image;self.script=script;self.page=page
 
     def call(self, args):
         p=self.run(self.prefix+args,capture_output=True,text=True,timeout=90,
@@ -34,13 +37,13 @@ class DockerLab:
     def inspect(self):
         r=self.record()
         rows=self.call(["container","ls","-a","--no-trunc","--format","{{.ID}} {{.Names}}"]).splitlines()
-        matches=[line.split()[0] for line in rows if line.split()[-1:]==[NAME]]
+        matches=[line.split()[0] for line in rows if line.split()[-1:]==[self.name]]
         if not matches and not r: return {"state":"absent"}
         if not r or matches!=[r["id"]]: raise ValueError("Container ownership mismatch")
         items=json.loads(self.call(["container","inspect",r["id"]]))
         if len(items)!=1: raise ValueError("Invalid container inspection")
         i=items[0]; labels=i.get("Config",{}).get("Labels") or {}
-        if (i.get("Id")!=r["id"] or i.get("Name")!="/"+NAME or
+        if (i.get("Id")!=r["id"] or i.get("Name")!="/"+self.name or
             labels.get("org.enderfleet.acceptance")!=r["owner"] or
             i.get("Image")!=r["image_id"]):
             raise ValueError("Container identity mismatch")
@@ -51,7 +54,7 @@ class DockerLab:
         observed=self.inspect()
         if observed!=reviewed: raise ValueError("Observation changed")
         if operation=="deploy" and observed["state"]=="absent":
-            image=json.loads(self.call(["image","inspect",IMAGE]))
+            image=json.loads(self.call(["image","inspect",self.image]))
             if len(image)!=1 or not re.fullmatch("sha256:[0-9a-f]{64}",image[0]["Id"]):
                 raise ValueError("Pinned local image unavailable")
             owner=secrets.token_hex(16)
@@ -61,7 +64,8 @@ class DockerLab:
             # BusyBox nc is available in the pinned minimal image; no network
             # namespace or host port is shared. Return a fixed synthetic response.
             script="while true; do printf 'HTTP/1.1 200 OK\\r\\nConnection: close\\r\\n\\r\\nEnderFleet synthetic fixture\\n' | busybox nc -l -p 8080; done"
-            ident=self.call(["container","create","--name",NAME,"--label","org.enderfleet.acceptance="+owner,
+            script=self.script or script
+            ident=self.call(["container","create","--name",self.name,"--label","org.enderfleet.acceptance="+owner,
                 "--network","none","--read-only","--user","65534:65534","--cap-drop","ALL",
                 "--security-opt","no-new-privileges","--cpus","0.5","--memory","128m",
                 "--pids-limit","32","--tmpfs","/tmp:rw,nosuid,nodev,noexec,size=8m",
@@ -94,5 +98,5 @@ class DockerLab:
         o=self.inspect()
         if o["state"]!="running": raise ValueError("Fixture is not running")
         result=self.call(["container","exec",o["id"],"busybox","wget","-qO-","http://127.0.0.1:8080/"])
-        if result!=PAGE: raise ValueError("Application proof failed")
+        if result!=self.page: raise ValueError("Application proof failed")
         return {"id":o["id"],"http_body":result,"verified":True}

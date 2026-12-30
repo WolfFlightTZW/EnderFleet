@@ -37,6 +37,12 @@ def create_app(config=None, auth_dir=None, port=8765):
     install_vagrant(app, authorize, TOKEN)
     from docker_lab_view import install as install_docker_lab
     install_docker_lab(app, authorize, TOKEN)
+    if os.environ.get('ENDERFLEET_CONTAINER_REGISTRATION'):
+        from container_registration import configure
+        from container_plan_view import install as install_container_plans
+        plans=configure(os.environ['ENDERFLEET_CONTAINER_REGISTRATION'],
+                        os.environ['ENDERFLEET_CONTAINER_WORKSPACE'])
+        install_container_plans(app,authorize,plans)
     from qemu_lab_view import install as install_qemu_lab
     install_qemu_lab(app, authorize, TOKEN)
     from monitor_view import install as install_monitor
