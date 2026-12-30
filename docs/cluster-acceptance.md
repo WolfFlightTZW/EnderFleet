@@ -45,3 +45,12 @@ The stopped lab root was removed after identity verification.
 
 The remaining failures mean uninterrupted availability was not demonstrated.
 The single balancer remains a single point of failure.
+
+## Independent repeat
+
+A further continuous bidirectional run recorded 8,458 unique requests over
+1,108.16 seconds. Of these, 8,456 returned correct content and two connections
+failed. All five 1,000-request steady phases again returned 750/250, 1000/0,
+750/250, 0/1000 and 750/250. Both disposable backends were replaced and rejoined.
+The owned lab was removed after shutdown. This was a provider and Salt-SSH
+acceptance run. The two errors still prevent an uninterrupted-availability claim.

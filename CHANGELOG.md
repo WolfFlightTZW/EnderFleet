@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record a further bidirectional routing repeat, including two connection
+  failures and the limits of the [cluster evidence](docs/cluster-acceptance.md).
+
 - Document isolated alternate-workload, file recovery and bounded K3s
   workload recovery acceptance in the
   [reviewed guest notes](docs/reviewed-guest-acceptance.md). Automatic Kubernetes
