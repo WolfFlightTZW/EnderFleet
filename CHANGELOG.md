@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Clarify portable monitoring acceptance and execution limits in
+  [monitoring coverage](docs/monitoring-increment.md).
+
 - Document encrypted Omarchy guest unattended-boot and recovery acceptance,
   including protected recovery and explicit lab-only keyfile risks.
 
