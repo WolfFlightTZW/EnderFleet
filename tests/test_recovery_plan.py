@@ -7,6 +7,7 @@ from provisioning.recovery_workflow import execute
 from provisioning.post_restore import converged
 from providers.fixture import FixtureProvider
 from provisioning.reconcile import reconcile_guest
+from provisioning.recovery import recovery_plan
 
 class FakeProvider:
     def __init__(self):
@@ -36,6 +37,14 @@ class FakeSalt:
     def verify(self, *args): return dict(healthy=True, digest="fixture-digest", row_count=3)
 
 class RecoveryTests(unittest.TestCase):
+    def test_provider_readiness_is_explicit(self):
+        policy=dict(lifecycle='running',sha256='a'*64)
+        observed=dict(state='absent',provider_ready=True,sha256='a'*64)
+        backup=dict(sha256='b'*64,restore_verified=True)
+        self.assertNotIn('Provider unavailable',recovery_plan(policy,observed,'original',backup)['blockers'])
+        observed['provider_ready']=False
+        self.assertIn('Provider unavailable',recovery_plan(policy,observed,'original',backup)['blockers'])
+
     def test_mocked_recovery_uses_archive(self):
         with tempfile.TemporaryDirectory() as d:
             archive=Path(d)/"fixture.dump"

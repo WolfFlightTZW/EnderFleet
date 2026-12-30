@@ -32,7 +32,8 @@ def recovery_plan(guest, observed, enrolled_uuid, backup=None):
     if not enrolled_uuid: blockers.append("No previously verified UUID")
     if not backup or not backup.get("sha256") or not backup.get("restore_verified"):
         blockers.append("Verified restorable backup required")
-    if not observed or not observed.get("vagrant") or not observed.get("virtualbox"):
+    if not observed or not (observed.get("provider_ready") is True or
+                            observed.get("vagrant") and observed.get("virtualbox")):
         blockers.append("Provider unavailable")
     if not observed or observed.get("sha256")!=guest.get("sha256"):
         blockers.append("Image checksum unavailable or changed")

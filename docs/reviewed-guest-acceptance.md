@@ -36,3 +36,19 @@ the worker and explicitly removed its workload pod to demonstrate replacement
 on the control plane. Automatic failure detection timing, control-plane HA,
 persistent-volume recovery and production Kubernetes support remain unverified.
 Both owned guests and their isolated network were removed after the test.
+
+An additional isolated worker power-cut test used no cordon or pod deletion.
+Two ready replicas were observed on the control plane after 361.37 seconds.
+The surviving client recorded 164 correct responses and eight URL errors in
+172 samples. The worker subsequently rejoined and Salt previews converged.
+This result reflects the tested Kubernetes tolerations and is not a guarantee
+of uninterrupted service or control-plane availability.
+
+A separate staged recovery HTTP route used registered isolated adapters to
+replace a PostgreSQL guest from a verified logical archive. The replacement
+received a fresh pinned SSH identity, the reviewed role was applied, and a
+synthetic query matched the original result after restore. Repeat Salt previews
+had no changes. The archive covered the backup point only. This does not prove
+continuous replication, production failover or a general-purpose restore
+adapter. The portable recovery page remains planning-only without an explicitly
+registered and verified executor.

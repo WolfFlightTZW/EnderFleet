@@ -24,7 +24,7 @@ def verified_archive(path, expected):
 
 def prepare(policy, observation, archive_path, backup):
     data=verified_archive(archive_path,backup["sha256"])
-    stable={k:observation.get(k) for k in ("state","uuid","vagrant","virtualbox","sha256","project_exists","inventory_verified","matching_guests")} if observation else None
+    stable={k:observation.get(k) for k in ("state","uuid","vagrant","virtualbox","provider_ready","sha256","project_exists","inventory_verified","matching_guests")} if observation else None
     p=recovery_plan(policy,stable,policy.get("original_uuid"),backup)
     if not observation or observation.get("inventory_verified") is not True or observation.get("matching_guests")!=0:
         p["blockers"].append("Authoritative unique provider absence required")
