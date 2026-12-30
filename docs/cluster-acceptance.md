@@ -31,7 +31,9 @@ Both backends rejoined after replacement of their disposable disks and
 identities. Create-to-rejoin took 110.79 seconds for B and 50.72 seconds
 for A. These observations do not establish uninterrupted correct-content
 availability. The single load balancer remains a single point of failure.
-Kubernetes workload and worker recovery acceptance remain unverified.
+At the time of this run, Kubernetes workload and worker recovery acceptance
+remained unverified. See [reviewed guest acceptance](reviewed-guest-acceptance.md)
+for subsequent bounded K3s tests.
 
 ## Content-aware readiness follow-up
 

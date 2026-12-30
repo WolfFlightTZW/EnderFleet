@@ -33,8 +33,9 @@ control plane and worker, provisioned through the reviewed guest route. Salt
 configuration converged on repeat. A client on the control plane verified the
 workload service before and after worker loss and rejoin. The test cordoned
 the worker and explicitly removed its workload pod to demonstrate replacement
-on the control plane. Automatic failure detection timing, control-plane HA,
-persistent-volume recovery and production Kubernetes support remain unverified.
+on the control plane. The separate power-cut test below measures one automatic
+recovery interval. Control-plane HA, persistent-volume recovery and production
+Kubernetes support remain unverified.
 Both owned guests and their isolated network were removed after the test.
 
 An additional isolated worker power-cut test used no cordon or pod deletion.
