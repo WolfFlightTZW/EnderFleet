@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Record the bounded Vagrant and incremental existing-device Designer
+  acceptance, including provider ingress evidence and conversational limits,
+  in [Designer acceptance](docs/designer-incremental-acceptance.md).
+
 - Record a separately verified Ubuntu 24.04 reviewed guest variant alongside
   the corrected Debian 13 result.
 
