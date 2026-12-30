@@ -11,7 +11,24 @@ stopped, and 60/20 after service recovery and after rebuilding the backend
 with a new disk and SSH identity. Correlated logs matched those samples.
 Salt repeat previews converged. A later run returned 58/22 immediately
 after rebuild. Its continuous probe evidence was not collected successfully.
+The subsequent bidirectional regression below collected continuous evidence.
 
-These were bounded samples. Bidirectional sustained traffic, availability
-throughout replacement, and a redundant load balancer remain unverified.
-Kubernetes workload and worker recovery acceptance also remain unverified.
+## Bidirectional regression
+
+The continuous probe recorded 9,283 requests over 20m39s. Of these, 9,275
+returned the correct content, four connections failed and four HTTP 200
+responses returned the default Nginx page during initialization.
+
+| Steady phase | A | B |
+| --- | ---: | ---: |
+| Healthy | 750 | 250 |
+| B removed | 1000 | 0 |
+| B rebuilt | 750 | 250 |
+| A removed | 0 | 1000 |
+| A rebuilt | 750 | 250 |
+
+Both backends rejoined after replacement of their disposable disks and
+identities. Create-to-rejoin took 110.79 seconds for B and 50.72 seconds
+for A. These observations do not establish uninterrupted correct-content
+availability. The single load balancer remains a single point of failure.
+Kubernetes workload and worker recovery acceptance remain unverified.

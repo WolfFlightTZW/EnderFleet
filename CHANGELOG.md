@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record the sustained bidirectional routing regression, observed errors and
+  recovery limits in the [cluster acceptance notes](docs/cluster-acceptance.md).
+
 - Document bounded weighted-routing rebuild evidence and remaining
   [cluster acceptance gaps](docs/cluster-acceptance.md).
 
