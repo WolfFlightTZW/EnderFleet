@@ -22,11 +22,17 @@ verified enrollment and before apply.
 
 ## Additional isolated lifecycle and workload checks
 
-An additional reviewed Ubuntu Server guest ran Apache. A synthetic managed
+An additional reviewed Debian 13 guest ran Apache. A synthetic managed
 file was deliberately changed and removed, then restored from reviewed state.
 Its SHA-256 matched a separately retained synthetic backup. Repeat previews
 showed no changes. This is a file-level recovery check, not a full machine
 backup or proof of recovery of arbitrary application data.
+
+A separate Ubuntu 24.04 cloud image passed the same reviewed Apache route.
+The independent HTTP and file-hash checks passed after drift repair and
+restoration. Standby/resume, detach and zero-change repeat passed. Both OS
+variants also returned compiled state evidence through the isolated insight
+route and generated an adoption draft. The owned guests were removed.
 
 The isolated Kubernetes acceptance used two disposable Linux guests, a K3s
 control plane and worker, provisioned through the reviewed guest route. Salt

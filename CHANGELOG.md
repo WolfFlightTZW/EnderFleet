@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Record a separately verified Ubuntu 24.04 reviewed guest variant alongside
+  the corrected Debian 13 result.
+
+- Correct the reviewed Apache guest's OS attribution to Debian 13, based on
+  the verified image checksum.
+
 - Record a bounded bidirectional replacement test through the isolated reviewed
   orchestration routes, separately from the underlying provider baseline.
 
