@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Document the isolated reviewed QEMU new-guest deployment, independent
+  workload check, convergence and VirtualBox boot limitation in
+  [reviewed guest acceptance](docs/reviewed-guest-acceptance.md).
+
 - Record the content-aware readiness follow-up and residual connection
   failures in the [cluster acceptance notes](docs/cluster-acceptance.md).
 
