@@ -18,8 +18,9 @@ inventory restoration.
 
 ## Scope and limitations
 
-The base guest used a previously verified typed provider plan. A local
-advisor produced the incremental package proposal in the successful run.
+The base guest used a previously verified typed provider plan. The incremental
+request used a local advisor and the controller's explicit, catalog-validated
+single-package interpretation. The controller bound the reviewed state.
 Earlier conversational attempts omitted requested service states or produced
 incomplete plans. This is a bounded result, not proof of reliable arbitrary
 natural-language builds. A packaged welcome page satisfies this basic test.
