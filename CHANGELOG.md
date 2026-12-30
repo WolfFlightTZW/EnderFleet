@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record the content-aware readiness follow-up and residual connection
+  failures in the [cluster acceptance notes](docs/cluster-acceptance.md).
+
 - Record the sustained bidirectional routing regression, observed errors and
   recovery limits in the [cluster acceptance notes](docs/cluster-acceptance.md).
 

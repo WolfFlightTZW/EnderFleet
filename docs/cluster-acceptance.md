@@ -32,3 +32,16 @@ identities. Create-to-rejoin took 110.79 seconds for B and 50.72 seconds
 for A. These observations do not establish uninterrupted correct-content
 availability. The single load balancer remains a single point of failure.
 Kubernetes workload and worker recovery acceptance remain unverified.
+
+## Content-aware readiness follow-up
+
+An isolated repeat used an HTTP readiness marker checked by the load
+balancer, bounded retries and redispatch. The continuous probe recorded
+9,687 requests, including 9,685 correct responses (6,321 A and 3,364 B)
+and two connection failures. No wrong-content responses were observed.
+All five 1,000-request steady phases passed at 750/250, 1000/0, 750/250,
+0/1000 and 750/250. Both disposable backend replacements rejoined.
+The stopped lab root was removed after identity verification.
+
+The remaining failures mean uninterrupted availability was not demonstrated.
+The single balancer remains a single point of failure.
