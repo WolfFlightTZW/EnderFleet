@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Allow recovery planning to recognize explicit provider readiness, with a
+  regression test. Record the bounded logical database recovery in
+  [reviewed guest acceptance](docs/reviewed-guest-acceptance.md).
+
+- Record autonomous K3s worker-loss recovery timing and client errors in
+  [reviewed guest acceptance](docs/reviewed-guest-acceptance.md).
+
 - Record a further bidirectional routing repeat, including two connection
   failures and the limits of the [cluster evidence](docs/cluster-acceptance.md).
 
