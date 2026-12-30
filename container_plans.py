@@ -61,7 +61,7 @@ class ContainerPlans:
 
     def apply(self,token,owner,digest):
         entry=self.pending.pop(token,None)
-        if not entry or entry[0]<time.monotonic() or entry[1]!=owner or entry[2]['sha256']!=digest:
+        if not entry or len(entry)!=3 or entry[0]<time.monotonic() or entry[1]!=owner or entry[2]['sha256']!=digest:
             raise ValueError('Invalid approval')
         plan=entry[2]
         if self.compile(plan['spec'])!=plan:raise ValueError('Policy changed')
