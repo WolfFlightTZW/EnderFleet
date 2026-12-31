@@ -1,5 +1,8 @@
 # Getting started
 
+For practical examples of centralized investigation and scoped maintenance,
+see [troubleshooting from the control plane](centralized-troubleshooting.md).
+
 ## Verified mini-lab
 
 A fresh Windows 11 laptop running Ubuntu 24.04 on WSL2 used an independent

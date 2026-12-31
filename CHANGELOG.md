@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Add practical centralized troubleshooting and scoped maintenance examples,
+  including crawler verification and portable console limitations.
+
 - Record bounded reviewed Vagrant NAT and internal-network acceptance,
   native Salt prerequisite failures and cleanup limits in
   [Vagrant evidence](docs/msi-vagrant-evidence.md). K3s recovery remains
