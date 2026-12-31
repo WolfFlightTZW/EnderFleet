@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Record bounded SMB read/write, inventory and cleanup evidence, including the
+  captured-advice replay and unresolved cloud HTTP 400, in
+  [file-sharing acceptance](docs/file-sharing-acceptance.md).
+
 - Add format-aware Salt ownership annotations and manifest metadata for generated
   files, including section and immutable-artifact handling. Apply the helper
   to generated beacon configuration. See [Salt ownership](docs/salt-ownership.md).
