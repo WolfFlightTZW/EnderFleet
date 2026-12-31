@@ -10,13 +10,6 @@ def lookup(path, *, os, release, arch, provider, salt):
     if len(matches)>1:raise ValueError('Ambiguous compatibility evidence')
     return matches[0] if matches else None
 
-def runtime_requirements(salt_version, bundle_features):
-    # Features are detected from the actual controller bundle, not distro names.
-    if not salt_version or not isinstance(bundle_features,dict):
-        raise ValueError('Unknown Salt bundle requirements')
-    return dict(minimum=tuple(bundle_features['minimum']),
-                union_required=bundle_features.get('union_types') is True)
-
 def controller_version():
     """Read the installed controller version without assuming a release."""
     try:

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record bounded LordOS package convergence on a Debian 13 cloud base, with
+  independent version verification and desktop/native-minion limits.
+
 - Add a versioned OS evidence matrix and optional QEMU preview lookup.
   Record AlmaLinux's scoped Python 3.11 Salt-SSH convergence and raw-command
   proof, and distinguish Alpine's successful ping from unverified state

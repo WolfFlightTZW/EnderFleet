@@ -29,6 +29,16 @@
       "date": "2026-12-31", "limits": "System Python 3.9 failed bundled Tornado union annotations; scoped Python 3.11 passed. Raw SSH exit 7 and stdout/stderr verified with a simulated failed Thin preflight."
     },
     {
+      "os": "LordOS", "release": "0.8.10.5", "arch": "x86_64",
+      "provider": "qemu", "image": "Debian 13 with upstream installer",
+      "bootstrap": "signed checksum-pinned installer on Debian cloud image",
+      "package": "apt", "service": "systemd", "salt": "3008.7",
+      "python": "3.13.5", "ssh": true, "raw": null, "thin_ping": true,
+      "thin": true, "relenv": null, "minion": null,
+      "state": "lordos package apply and zero-change repeat",
+      "date": "2026-12-31", "limits": "Installer and package version verified; reviewed state and repeat passed. Independent assertion had a shell escaping error. Desktop and native minion untested."
+    },
+    {
       "os": "Alpine", "release": "3.25.1", "arch": "x86_64",
       "provider": "qemu", "image": "cloud", "bootstrap": "cloud-init with explicit alpine account and authorized key",
       "package": "apk", "service": "OpenRC", "salt": "3008.7",
