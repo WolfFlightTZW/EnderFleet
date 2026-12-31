@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add format-aware Salt ownership annotations and manifest metadata for generated
+  files, including section and immutable-artifact handling. Apply the helper
+  to generated beacon configuration. See [Salt ownership](docs/salt-ownership.md).
+
 - Add a shared reviewed controller schedule registry, scoped Salt worker and
   schedule overview with bounded windows and durable run claims. Resident
   execution and reboot scheduling remain disabled. See

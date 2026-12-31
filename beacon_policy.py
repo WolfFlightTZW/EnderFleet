@@ -16,6 +16,8 @@ def beacon_spec(services, interval=60):
 
 def beacon_state(services, interval=60):
     config=yaml.safe_dump(beacon_spec(services,interval),sort_keys=False)
+    from salt_ownership import annotate
+    config,_=annotate(config,"beacon_policy:beacon_state","yaml")
     return yaml.safe_dump({"ef-managed-service-beacons":{"file.managed":[
         {"name":"/etc/salt/minion.d/enderfleet-service-beacons.conf"},
         {"contents":config},{"mode":"0640"},{"user":"root"},{"group":"root"}]}},sort_keys=False)
