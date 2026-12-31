@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record fresh authenticated local-advisor file-sharing acceptance and the
+  bounded cloud-advice validation result in the file-sharing evidence.
+
 - Record bounded SMB read/write, inventory and cleanup evidence, including the
   captured-advice replay and unresolved cloud HTTP 400, in
   [file-sharing acceptance](docs/file-sharing-acceptance.md).

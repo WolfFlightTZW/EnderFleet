@@ -6,11 +6,24 @@ compared its bytes. A repeat Salt run reported no changes. The guest appeared
 in scoped inventory and was removed through the reviewed lifecycle, restoring
 the baseline.
 
-The successful provider run replayed a captured local-advisor proposal. A fresh
-local conversation selected the workload, while the controller supplied the
-reviewed state mapping. Two cloud-advisor requests returned HTTP 400 before
-producing advice. Cloud-to-build acceptance remains unverified. No external
-network denial probe was performed for this loopback-only test.
+An additional isolated, authenticated headless UI run used fresh local-model
+responses and the normal review and apply routes. The controller supplied its
+registered state mapping. The build, convergence, scoped inventory and SMB
+roundtrip were verified, and the owned guest was removed. An earlier browser
+deadline expired while the build continued, so the build was checked before
+cleanup. The browser build deadline has been extended.
+
+A separate fresh local-advisor UI run also applied and verified a basic web
+service, confirmed scoped enrollment and zero-change convergence, and removed
+the owned guest. Both runs used isolated acceptance registrations.
+
+Earlier cloud requests returned HTTP 400 without retained error details.
+With the staged transport, a subsequent paced request returned HTTP 200 and
+completed advice, but its execution proposal failed validation. A second paced
+request returned HTTP 503 followed by HTTP 200 after backoff, with the proposal
+still rejected. The staged change preserves advice and blocks invalid plans.
+No cloud build was verified. No external network denial probe was performed for the
+loopback-only test.
 
 The initial provider preview timed out. The subsequent replay waited for
 cloud initialization and used a bounded longer Salt transport timeout. These
