@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Record bounded reviewed Vagrant NAT and internal-network acceptance,
+  native Salt prerequisite failures and cleanup limits in
+  [Vagrant evidence](docs/msi-vagrant-evidence.md). K3s recovery remains
+  unverified.
+
 - Record the fresh authenticated database build and the bounded cloud
   follow-up failure in [Designer acceptance](docs/file-sharing-acceptance.md).
 
