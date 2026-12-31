@@ -54,5 +54,16 @@ versions, Windows guests, ARM hardware, Kubernetes, Kaggle integration and
 cross-provider migration need independent tests. Please contribute sanitized
 version, reproduction, failure and repeat evidence.
 
+## Additional cloud-image acceptance
+
+| Image | Verified scope |
+|---|---|
+| Fedora 45 x86-64 | Signed cloud image, reviewed QEMU guest, chrony/chronyd, strict SSH, zero-change Salt repeat and owned cleanup |
+| openSUSE Leap 16.1 x86-64 | Signed cloud image, reviewed QEMU guest, chrony/chronyd, strict SSH, zero-change Salt repeat and owned cleanup |
+| Alpine 3.25.1 x86-64 | Signed image and console boot verified. Pinned SSH account did not become usable in the bounded attempts, so Salt convergence remains unverified |
+
+These tests used isolated provider policies. They do not establish native
+minion enrollment, general installer support, or VirtualBox compatibility.
+
 Omarchy encrypted-guest unattended boot remains unverified. See the
 [deployment readiness criteria](scoped-providers.md#unattended-guest-boot-readiness).

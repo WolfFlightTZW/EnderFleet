@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record bounded Fedora and openSUSE cloud-image QEMU/Salt acceptance and
+  the unresolved Alpine SSH bootstrap in the [compatibility matrix](docs/compatibility.md).
+
 - Add practical centralized troubleshooting and scoped maintenance examples,
   including crawler verification and portable console limitations.
 
