@@ -14,7 +14,7 @@ live Salt checks still apply. A matching row never authorizes a deployment.
 | openSUSE Leap 16.1 x86-64 | Passed | Package/service apply and zero-change repeat | Untested |
 | AlmaLinux 9.9 x86-64 | Passed | Passed with a scoped Python 3.11 interpreter | Untested |
 | LordOS 0.8.10.5 x86-64 | Passed | Package apply and zero-change repeat on Debian 13 base | Untested |
-| Alpine 3.25.1 x86-64 | Passed after account bootstrap correction | Ping passed, state convergence unverified | Untested |
+| Alpine 3.25.1 x86-64 | Passed after account bootstrap correction | APK/OpenRC apply and zero-change repeat passed with scoped adapter | Untested |
 
 The reviewed QEMU cloud-image tests used Salt 3008.7. On AlmaLinux the
 system Python 3.9 could not evaluate a bundled Tornado union annotation.
@@ -26,9 +26,11 @@ Salt state convergence in degraded mode.
 
 Alpine's first bootstrap attempted an unavailable account creation path.
 The corrected account and authorized-key ownership were checked, and pinned
-SSH and Salt ping succeeded. Cloud-init completion and privilege readiness
-need separate validation before claiming a state apply. No further Alpine
-attempt was made.
+SSH and Salt ping succeeded. The tested Salt bundle lacked the APK provider.
+An explicitly enabled adapter used guarded native APK and OpenRC operations
+to install chrony and enable and start chronyd. Apply and zero-change repeat
+passed, with independent package and service checks. Native minion enrollment
+and relenv remain untested.
 
 LordOS used the upstream signed, checksum-pinned installer on a Debian 13
 cloud guest. The reviewed package state and repeat passed. A separate

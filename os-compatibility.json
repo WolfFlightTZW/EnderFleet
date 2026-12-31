@@ -43,9 +43,10 @@
       "provider": "qemu", "image": "cloud", "bootstrap": "cloud-init with explicit alpine account and authorized key",
       "package": "apk", "service": "OpenRC", "salt": "3008.7",
       "python": "3.14.11", "ssh": true, "raw": null, "thin_ping": true,
-      "thin": null, "relenv": null, "minion": null,
-      "state": null, "date": "2026-12-31",
-      "limits": "Pinned SSH and test.ping passed. Initial account bootstrap failed with invalid-user SSH events. State convergence not verified; cloud-init completion and sudo readiness require separate checks."
+      "thin": true, "relenv": null, "minion": null,
+      "state": "chrony/chrony-openrc and chronyd apply and zero-change repeat",
+      "date": "2026-12-31",
+      "limits": "Scoped opt-in APK/OpenRC adapter used fixed native commands with idempotency guards because the installed Salt bundle lacks the apk provider. Strict SSH independently verified package and service. No native minion or relenv test."
     }
   ]
 }

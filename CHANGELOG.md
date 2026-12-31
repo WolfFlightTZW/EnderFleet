@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record Alpine's bounded APK/OpenRC Salt-SSH apply and zero-change repeat,
+  including the scoped adapter and untested native-minion boundary.
+
 - Document staged Designer workload verification, explicit response-text
   correction and the limits of isolated container-network evidence.
 

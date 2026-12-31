@@ -17,13 +17,14 @@ class CompatibilityTests(unittest.TestCase):
         for key,value in (("release","other"),("provider","virtualbox"),("salt","unknown")):
             self.assertIsNone(lookup(ROOT/"os-compatibility.json",**dict(args,**{key:value})))
 
-    def test_partial_evidence_is_not_full_convergence(self):
+    def test_alpine_scoped_convergence(self):
         row=lookup(ROOT/"os-compatibility.json",os="Alpine",release="3.25.1",
                    arch="x86_64",provider="qemu",salt="3008.7")
         self.assertTrue(row["ssh"])
         self.assertTrue(row["thin_ping"])
-        self.assertIsNone(row["thin"])
-        self.assertIsNone(row["state"])
+        self.assertTrue(row["thin"])
+        self.assertIn("zero-change",row["state"])
+        self.assertIsNone(row["minion"])
 
     def test_duplicate_evidence_rejected(self):
         args=dict(os="Example",release="1",arch="x86_64",provider="qemu",salt="1")
