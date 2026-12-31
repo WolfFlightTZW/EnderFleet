@@ -32,3 +32,23 @@ The tested sites had no reachable Docker or Kubernetes endpoint in the
 read-only checks. Existing-device changes require an explicitly registered
 target and reviewable Salt policy. Local bootstrap pins the host key from
 the verified loopback forwarding rule, which is trust on first use.
+
+## Follow-up acceptance boundaries
+
+A staged authenticated local-advisor exchange produced a reviewed web guest.
+The default page served HTTP, the repeated Salt preview had no changes, and
+the owned guest was stopped and removed. This establishes a bounded staged
+workflow with a registered image and state policy. It does not establish
+canonical deployment readiness or general advisor correctness.
+
+In a separate isolated container test, the advisor proposed an image alias
+as the response body despite an explicit requested literal. The controller
+preserved the operator's text before review. An authorized test peer received
+that exact response and an unattached peer could not connect. Reconciliation,
+standby/start and removal passed. An isolated network does not establish
+membership of an arbitrary existing fleet. Fleet-only access needs separate
+verified membership and ingress enforcement.
+
+Advisor recommendations, controller corrections and actual deployment
+results are separate evidence. Optional suggestions do not become mandatory
+requirements without operator selection.

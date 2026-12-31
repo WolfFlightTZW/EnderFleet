@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Document staged Designer workload verification, explicit response-text
+  correction and the limits of isolated container-network evidence.
+
 - Record bounded LordOS package convergence on a Debian 13 cloud base, with
   independent version verification and desktop/native-minion limits.
 
