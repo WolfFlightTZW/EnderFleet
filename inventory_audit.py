@@ -79,7 +79,7 @@ def summarize(target,transport,facts,checked):
             roles.append({"suggestion":name,"confidence":"medium" if active else "low",
                           "evidence":{"packages":hits[:8],"running_services":active[:8]},
                           "evidence_type":"package-and-named-service" if active else "installed-package-only",
-                          "running_workload_verified":bool(active),
+                          "running_workload_verified":False,
                           "ownership_verified":False,
                           "adoption":"Review only"})
     drafts=[{"role":r["suggestion"],"status":"Needs operator review",

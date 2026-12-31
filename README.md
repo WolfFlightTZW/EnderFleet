@@ -50,7 +50,8 @@ protected directory outside the checkout. The default is
 
 ## Walkthrough
 
-[Watch the EnderFleet alpha walkthrough](https://youtu.be/FjkAcJFRxOc)
+[Watch the EnderFleet alpha walkthrough](https://youtu.be/FjkAcJFRxOc) ·
+[Architecture notes](docs/architecture.md)
 
 The video uses an advanced development lab. Some provider, Windows and
 recovery workflows shown are outside the portable alpha candidate.

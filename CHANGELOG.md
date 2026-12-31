@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Add a shared reviewed controller schedule registry, scoped Salt worker and
+  schedule overview with bounded windows and durable run claims. Resident
+  execution and reboot scheduling remain disabled. See
+  [maintenance schedules](docs/orchestrator-schedules.md).
+- Add read-only durable guest disk identity checks with regression coverage for
+  device renumbering and replacement. Live provider recovery integration remains
+  pending.
+
 - Add opt-in, digest-pinned private Docker acceptance routes using the existing
   scoped lifecycle driver. Document the verified narrow workload and limits in
   [Reviewed private containers](docs/reviewed-containers.md).

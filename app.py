@@ -49,6 +49,8 @@ def create_app(config=None, auth_dir=None, port=8765):
     install_monitor(app, config, authorize, TOKEN)
     from schedule_view import install as install_schedule
     install_schedule(app, config, authorize, TOKEN)
+    from orchestrator_schedule_view import install as install_orchestrator_schedules
+    install_orchestrator_schedules(app, config, authorize, TOKEN)
     from policy_detail import install as install_policy_detail
     install_policy_detail(app, config, authorize, TOKEN)
     from poll_view import install as install_poll_view
@@ -82,6 +84,7 @@ def create_app(config=None, auth_dir=None, port=8765):
         <button data-id="{{t.id}}" data-transport="{{t.transport}}">Ping</button></p>{% endfor %}
         {% for w in inventory.warnings %}<p>{{w}}</p>{% endfor %}
         <pre id="result"></pre><a href="/api/discovery">Inventory JSON</a> · <a href="/grains">Grain selector</a> · <a href="/state-insight">State evidence &amp; adoption</a> · <a href="/monitoring">Monitoring</a> · <a href="/design-conversation">Design conversation</a> · <a href="/design-new">Design template</a> · <a href="/discover-existing">Discover existing</a> · <a href="/readiness">Readiness</a> · <a href="/roles">Reviewed roles</a> · <a href="/console">Salt console</a> · <a href="/direct-labs">Direct lab providers</a> · <a href="/provider-lab">Provider planning</a> · <a href="/vagrant">Vagrant lab</a> · <a href="/scoped-providers">Scoped providers</a> · <a href="/docker-lab">Disposable Docker lab</a> · <a href="/qemu-lab">QEMU lab</a> · <a href="/recovery-evidence">Recovery evidence</a> · <a href="/recovery-planning">Recovery planning</a>
+        <a href="/orchestrator-schedules">Orchestrator schedules</a>
         <button id="logout">Sign out</button>
         <script>
         const token = {{ token|tojson }};
