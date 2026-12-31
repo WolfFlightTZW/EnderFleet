@@ -15,3 +15,19 @@ transport failure remains unclassified.
 Cleanup returned inventory to its baseline and preserved the original
 VirtualBox registrations. These results do not establish Kubernetes
 workload, rescheduling, beacon or autonomous recovery success.
+
+## Subsequent bounded K3s run
+
+The reviewed three-node Vagrant run converged all three Salt states and
+verified native Salt connectivity. A service beacon triggered a reactor
+repair. After one worker was powered off, Kubernetes rescheduled its workload
+and the controller watchdog issued a reviewed start. The worker rejoined
+and all three Salt previews converged.
+
+Independent HTTP probes recorded 41 correct responses and 32 URL errors.
+The probe traversed the controller node's NodePort, so this run does not
+establish uninterrupted availability or symmetric recovery of both workers.
+The exact cause of each URL error was not captured. A follow-up should
+record sanitized error classes and compare independent service paths and
+both worker outages. Owned guests were removed and inventory returned to
+baseline.
