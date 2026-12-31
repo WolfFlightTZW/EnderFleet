@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "entries": [
+    {
+      "os": "Fedora", "release": "45", "arch": "x86_64",
+      "provider": "qemu", "image": "cloud", "bootstrap": "cloud-init",
+      "package": "dnf", "service": "systemd", "salt": "3008.7",
+      "python": null, "ssh": true, "raw": null, "thin_ping": true,
+      "thin": true, "relenv": null, "minion": null,
+      "state": "chrony/chronyd apply and zero-change repeat",
+      "date": "2026-12-31", "limits": "Isolated reviewed cloud guest"
+    },
+    {
+      "os": "openSUSE Leap", "release": "16.1", "arch": "x86_64",
+      "provider": "qemu", "image": "cloud", "bootstrap": "cloud-init",
+      "package": "zypper", "service": "systemd", "salt": "3008.7",
+      "python": null, "ssh": true, "raw": null, "thin_ping": true,
+      "thin": true, "relenv": null, "minion": null,
+      "state": "chrony/chronyd apply and zero-change repeat",
+      "date": "2026-12-31", "limits": "Isolated reviewed cloud guest"
+    },
+    {
+      "os": "AlmaLinux", "release": "9.9", "arch": "x86_64",
+      "provider": "qemu", "image": "cloud", "bootstrap": "cloud-init with side-by-side Python 3.11",
+      "package": "dnf", "service": "systemd", "salt": "3008.7",
+      "python": "3.11", "ssh": true, "raw": true, "thin_ping": true,
+      "thin": true, "relenv": null, "minion": null,
+      "state": "chrony/chronyd apply and zero-change repeat",
+      "date": "2026-12-31", "limits": "System Python 3.9 failed bundled Tornado union annotations; scoped Python 3.11 passed. Raw SSH exit 7 and stdout/stderr verified with a simulated failed Thin preflight."
+    },
+    {
+      "os": "Alpine", "release": "3.25.1", "arch": "x86_64",
+      "provider": "qemu", "image": "cloud", "bootstrap": "cloud-init with explicit alpine account and authorized key",
+      "package": "apk", "service": "OpenRC", "salt": "3008.7",
+      "python": "3.14.11", "ssh": true, "raw": null, "thin_ping": true,
+      "thin": null, "relenv": null, "minion": null,
+      "state": null, "date": "2026-12-31",
+      "limits": "Pinned SSH and test.ping passed. Initial account bootstrap failed with invalid-user SSH events. State convergence not verified; cloud-init completion and sudo readiness require separate checks."
+    }
+  ]
+}

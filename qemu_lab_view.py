@@ -13,7 +13,8 @@ def configured():
     path=os.environ.get("ENDERFLEET_QEMU_LAB_CONFIG")
     if not path: raise ValueError("QEMU lab disabled")
     cfg=json.loads(Path(path).read_text())
-    if set(cfg)!={"root","base","sha512","port","name"}: raise ValueError("Invalid configuration")
+    required={"root","base","sha512","port","name"}
+    if not required<=set(cfg) or set(cfg)-required-{"os_profile"}: raise ValueError("Invalid configuration")
     return QemuLab(**cfg)
 
 def install(app,authorize,token):
@@ -69,6 +70,7 @@ def install(app,authorize,token):
                             if pending[k][0]<now: del pending[k]
                         pending[approval]=(now+180,owner,op,obs)
                 return jsonify(observed=obs,operation=op,allowed=allowed,approval=approval,
+                               compatibility=lab.compatibility(),
                                resources={"cpus":1,"memory_mib":2048,"disk_gib":12},
                                network="user-mode loopback SSH only")
             if set(data)!={"action","operation","approval","confirm"} or data["action"]!="execute": abort(400)

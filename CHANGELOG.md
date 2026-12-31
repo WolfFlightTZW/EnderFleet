@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add a versioned OS evidence matrix and optional QEMU preview lookup.
+  Record AlmaLinux's scoped Python 3.11 Salt-SSH convergence and raw-command
+  proof, and distinguish Alpine's successful ping from unverified state
+  convergence. See [OS management compatibility](docs/os-compatibility.md).
+
 - Record bounded Fedora and openSUSE cloud-image QEMU/Salt acceptance and
   the unresolved Alpine SSH bootstrap in the [compatibility matrix](docs/compatibility.md).
 

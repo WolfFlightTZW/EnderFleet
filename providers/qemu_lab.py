@@ -16,7 +16,7 @@ PAGE = "EnderFleet synthetic file fixture\n"
 NS = "http://libvirt.org/schemas/domain/qemu/1.0"
 
 class QemuLab:
-    def __init__(self, root, base, sha512, port, name, run=subprocess.run):
+    def __init__(self, root, base, sha512, port, name, run=subprocess.run, os_profile=None):
         self.root = Path(root).resolve()
         self.base = Path(base).resolve()
         if not self.root.is_dir() or not self.base.is_file() or self.root in self.base.parents:
@@ -24,10 +24,23 @@ class QemuLab:
         if not re.fullmatch("[0-9a-f]{128}", sha512) or type(port) is not int or not 1024 <= port <= 65535:
             raise ValueError("Invalid image checksum or loopback port")
         self.sha512, self.port, self.name, self.run = sha512, port, identifier(name), run
+        if os_profile is not None and (not isinstance(os_profile,dict) or
+            set(os_profile)!={"os","release","arch"} or
+            any(not isinstance(v,str) or not v for v in os_profile.values())):
+            raise ValueError("Invalid OS profile")
+        self.os_profile=os_profile
         self.project = self.root / self.name
         if self.project.is_symlink() or self.project.resolve().parent != self.root:
             raise ValueError("Invalid project path")
         self.virsh = ["virsh", "--connect", "qemu:///session"]
+
+    def compatibility(self):
+        """Advisory evidence for the declared image; live checks still apply."""
+        from os_compatibility import lookup, controller_version
+        if not self.os_profile:
+            return None
+        return lookup(Path(__file__).resolve().parents[1]/"os-compatibility.json",
+                      **self.os_profile,provider="qemu",salt=controller_version())
 
     def call(self, args, timeout=90):
         p = self.run(args, capture_output=True, text=True, timeout=timeout,

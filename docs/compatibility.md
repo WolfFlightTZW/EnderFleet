@@ -1,5 +1,11 @@
 # Compatibility matrix
 
+See the [OS management matrix](os-compatibility.md) for per-release SSH,
+Salt-SSH, interpreter and native minion evidence. The portable QEMU preview
+can report exact matching records. Full runtime selection and raw-command
+fallback are staged operational changes and are not enabled by the portable
+read-only console.
+
 ## v0.1 portable alpha baseline
 
 | Capability | Status |
