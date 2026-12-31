@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Record the fresh authenticated database build and the bounded cloud
+  follow-up failure in [Designer acceptance](docs/file-sharing-acceptance.md).
+
 - Record fresh authenticated local-advisor file-sharing acceptance and the
   bounded cloud-advice validation result in the file-sharing evidence.
 

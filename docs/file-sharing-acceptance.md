@@ -25,6 +25,13 @@ still rejected. The staged change preserves advice and blocks invalid plans.
 No cloud build was verified. No external network denial probe was performed for the
 loopback-only test.
 
+A separate fresh authenticated local-advisor database run applied a reviewed
+PostgreSQL guest, passed an independent SQL query, showed scoped enrollment
+and zero-change convergence, and removed the guest. The SQL probe did not
+establish reboot persistence. A paced cloud database conversation returned
+advice but failed dependency validation. A corrected follow-up encountered
+503, 503 and 429, so cloud-to-build remains unverified.
+
 The initial provider preview timed out. The subsequent replay waited for
 cloud initialization and used a bounded longer Salt transport timeout. These
 results cover the tested image and scope only.
