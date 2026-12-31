@@ -186,3 +186,8 @@
 - Cross-provider and controller migration and independent-volume attachment
   remain unverified. Other controller operating systems need acceptance tests.
 - No public network deployment is supported.
+## Unreleased
+
+- Document bounded MSI Vagrant Salt prerequisite convergence and partial
+  three-node results, including the unresolved transport failure.
+
