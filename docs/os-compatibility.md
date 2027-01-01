@@ -46,6 +46,11 @@ enrollment and relenv are independent checks. Package and service names describe
 the tested conventions, and may vary by release or image.
 
 Provisioning can look up an exact row using `os_compatibility.lookup`.
+The shared `preferred_paths` helper can prioritize a previously verified
+interpreter among controller-approved paths. It never adds a path. A missing
+or changed provider or Salt version leaves the original ordering unchanged.
+The portable QEMU preview reports evidence only. Runtime probing and scoped
+roster selection are part of the separately verified operational workflow.
 The portable QEMU preview accepts an optional `os_profile` with `os`,
 `release` and `arch` and reports matching evidence. The staged operational
 provider also uses this lookup during preflight. Neither treats missing

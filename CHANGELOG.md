@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Add a bounded interpreter preference helper to the OS evidence lookup.
+  Only already-approved paths may be reordered. Portable preview remains
+  read-only and does not establish Salt convergence.
+
 - Record Alpine's bounded APK/OpenRC Salt-SSH apply and zero-change repeat,
   including the scoped adapter and untested native-minion boundary.
 

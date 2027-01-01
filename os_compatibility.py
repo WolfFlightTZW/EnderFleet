@@ -17,3 +17,15 @@ def controller_version():
         return str(__version__)
     except ImportError:
         return 'unknown'
+
+def preferred_paths(paths, evidence):
+    """Reorder only approved paths using exact, verified Thin evidence."""
+    import re
+    paths=list(paths)
+    version=(evidence or {}).get('python')
+    if not evidence or evidence.get('thin') is not True or not version:
+        return paths
+    if not isinstance(version,str) or not re.fullmatch(r'3\.\d+(?:\.\d+)?',version):
+        return paths
+    prefix='python'+'.'.join(version.split('.')[:2])
+    return sorted(paths,key=lambda p:p.rsplit('/',1)[-1]!=prefix)

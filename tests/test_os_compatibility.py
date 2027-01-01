@@ -3,11 +3,20 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
-from os_compatibility import lookup, controller_version
+from os_compatibility import lookup, controller_version, preferred_paths
 
 ROOT=Path(__file__).resolve().parents[1]
 
 class CompatibilityTests(unittest.TestCase):
+    def test_preference_uses_only_approved_paths_and_exact_evidence(self):
+        row=lookup(ROOT/"os-compatibility.json",os="AlmaLinux",release="9.9",
+                   arch="x86_64",provider="qemu",salt="3008.7")
+        paths=["/usr/bin/python3","/usr/bin/python3.11"]
+        self.assertEqual(preferred_paths(paths,row),paths[::-1])
+        self.assertEqual(preferred_paths(paths[:1],row),paths[:1])
+        self.assertEqual(preferred_paths(paths,None),paths)
+        self.assertEqual(preferred_paths(paths,dict(row,thin=False)),paths)
+
     def test_exact_evidence_and_unknown(self):
         args=dict(os="AlmaLinux",release="9.9",arch="x86_64",provider="qemu",salt="3008.7")
         row=lookup(ROOT/"os-compatibility.json",**args)
