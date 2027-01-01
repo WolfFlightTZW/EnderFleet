@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Document staged host-image preparation, separate approval boundaries and
+  the limits of read-only preflight and offline transfer tests. See
+  [host image preparation](docs/host-image-preparation.md).
+
 - Document bounded operational remote-advisor browser and reviewed guest
   acceptance, including shared inventory cleanup and provider limitations.
   See [remote advisor acceptance](docs/remote-advisor-acceptance.md).
