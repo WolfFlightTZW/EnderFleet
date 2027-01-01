@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Extend the scoped SSH ingress acceptance notes with the staged new-guest
+  review path and its controller, peer, and repeat-convergence checks.
+  Updates-only egress remains unverified.
+
 - Document bounded [scoped SSH ingress verification](docs/scoped-ssh-ingress.md),
   shared-NAT identity limits and the separate updates-only egress gap.
 
