@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Record bounded Tiny Hat raw SSH and SkillFish live-ISO SSH results,
+  including unresolved Thin prerequisites and transport limits, in the
+  [OS compatibility guide](docs/os-compatibility.md).
+
 - Document two bounded unattended Server 2025 A–C passes, native Salt
   convergence and service repair, with the tested nested-virtualization
   limitation. See [Windows acceptance](docs/windows-server-unattended.md).

@@ -15,6 +15,8 @@ live Salt checks still apply. A matching row never authorizes a deployment.
 | AlmaLinux 9.9 x86-64 | Passed | Passed with a scoped Python 3.11 interpreter | Untested |
 | LordOS 0.8.10.5 x86-64 | Passed | Package apply and zero-change repeat on Debian 13 base | Untested |
 | Alpine 3.25.1 x86-64 | Passed after account bootstrap correction | APK/OpenRC apply and zero-change repeat passed with scoped adapter | Untested |
+| Tiny Hat 1.0.14 x86-64 | Pinned login and raw Salt command passed on an isolated boot | Readiness failed during SSH transport; state convergence unverified | Untested |
+| SkillFishOS 26.06.5 generic x86-64 | Pinned login passed in live ISO | Thin transfer reported `file: not found`; installing the prerequisite failed with apt exit 100 | Untested |
 
 The reviewed QEMU cloud-image tests used Salt 3008.7. On AlmaLinux the
 system Python 3.9 could not evaluate a bundled Tornado union annotation.
@@ -36,6 +38,19 @@ LordOS used the upstream signed, checksum-pinned installer on a Debian 13
 cloud guest. The reviewed package state and repeat passed. A separate
 verification command had a shell escaping error, but an independent read-only
 query confirmed the installed version. Desktop operation remains untested.
+
+Tiny Hat used the signed upstream disk and a one-use boot copy with a
+key-only SSH service and the upstream firewall command. Raw Salt-SSH
+returned the expected output and exit code. Full Thin readiness did not pass;
+the Salt SSH connection closed while a separately pinned SSH probe succeeded.
+No state convergence or native minion result is claimed.
+
+SkillFishOS used the checksum-verified generic live ISO, with a temporary
+key-only SSH overlay. This was a live session, not an installed system.
+The Salt 3008.7 SSH shim invoked `file`, which was absent. The attempted
+guest package prerequisite transaction returned 100. Thin convergence,
+raw Salt execution and native minion enrollment remain unverified. The
+disposable guests and one-use staging were removed.
 
 ## Interpreting the data
 
