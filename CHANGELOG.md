@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Document bounded SSH file-transfer verification and the separate ingress
+  and egress enforcement gaps. See [file-transfer coverage](docs/file-transfer-coverage.md).
+
 - Document staged host-image preparation, separate approval boundaries and
   the limits of read-only preflight and offline transfer tests. See
   [host image preparation](docs/host-image-preparation.md).
