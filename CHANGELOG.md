@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Document bounded operational remote-advisor browser and reviewed guest
+  acceptance, including shared inventory cleanup and provider limitations.
+  See [remote advisor acceptance](docs/remote-advisor-acceptance.md).
+
 - Record bounded Tiny Hat raw SSH and SkillFish live-ISO SSH results,
   including unresolved Thin prerequisites and transport limits, in the
   [OS compatibility guide](docs/os-compatibility.md).
