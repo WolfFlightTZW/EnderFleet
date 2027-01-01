@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Document bounded [scoped SSH ingress verification](docs/scoped-ssh-ingress.md),
+  shared-NAT identity limits and the separate updates-only egress gap.
+
 - Document bounded SSH file-transfer verification and the separate ingress
   and egress enforcement gaps. See [file-transfer coverage](docs/file-transfer-coverage.md).
 
