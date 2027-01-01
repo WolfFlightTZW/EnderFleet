@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Document two bounded unattended Server 2025 A–C passes, native Salt
+  convergence and service repair, with the tested nested-virtualization
+  limitation. See [Windows acceptance](docs/windows-server-unattended.md).
+
 - Add a bounded interpreter preference helper to the OS evidence lookup.
   Only already-approved paths may be reordered. Portable preview remains
   read-only and does not establish Salt convergence.

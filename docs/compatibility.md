@@ -1,5 +1,9 @@
 # Compatibility matrix
 
+See [Windows Server unattended acceptance](windows-server-unattended.md) for
+two operational A–C passes and the unverified nested Hyper-V boundary.
+Portable Windows deployment remains unverified.
+
 See the [OS management matrix](os-compatibility.md) for per-release SSH,
 Salt-SSH, interpreter and native minion evidence. The portable QEMU preview
 can report exact matching records. Full runtime selection and raw-command
